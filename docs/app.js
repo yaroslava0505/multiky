@@ -248,7 +248,7 @@
         `<svg viewBox="0 0 68 48" width="68" height="48" aria-hidden="true">` +
         `<path d="M66.5 7.7a8.6 8.6 0 0 0-6-6C55 .2 34 .2 34 .2s-21 0-26.5 1.5a8.6 8.6 0 0 0-6 6A90 90 0 0 0 0 24a90 90 0 0 0 1.5 16.3 8.6 8.6 0 0 0 6 6C13 48 34 48 34 48s21 0 26.5-1.7a8.6 8.6 0 0 0 6-6A90 90 0 0 0 68 24a90 90 0 0 0-1.5-16.3z" fill="#e8402a"/>` +
         `<path d="M27 34V14l18 10z" fill="#fff"/></svg></button>` +
-        `<span class="player-note">Відео з YouTube · ${esc(m.duration)}</span></div>`
+        `<span class="player-note">Відео з YouTube · ${esc(m.videoLabel || m.duration)}</span></div>`
       : posterHTML(m, "poster-modal");
 
     modalBody.innerHTML =

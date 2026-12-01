@@ -168,7 +168,7 @@ const MOVIES = [
     "id": "bluey",
     "title": "Блуї",
     "originalTitle": "Bluey",
-    "poster": "art/bluey.webp",
+    "poster": "https://i.ytimg.com/vi/IRDFYqmpJkM/hqdefault.jpg",
     "year": 2018,
     "country": "Австралія",
     "age": "0–3 роки",
@@ -192,14 +192,16 @@ const MOVIES = [
     "service": "swd",
     "watchLinks": [
       {
-        "name": "sweet.tv",
-        "url": "https://sweet.tv/search?query=%D0%91%D0%BB%D1%83%D1%97"
+        "name": "YouTube",
+        "url": "https://www.youtube.com/watch?v=IRDFYqmpJkM"
       },
       {
-        "name": "Megogo",
-        "url": "https://megogo.net/ua/search-extended?q=%D0%91%D0%BB%D1%83%D1%97"
+        "name": "sweet.tv",
+        "url": "https://sweet.tv/search?query=%D0%91%D0%BB%D1%83%D1%97"
       }
-    ]
+    ],
+    "youtubeId": "IRDFYqmpJkM",
+    "videoLabel": "Повні серії з офіційного каналу · 2 год"
   },
   {
     "id": "ostriv-paffin",
@@ -227,10 +229,16 @@ const MOVIES = [
     "service": "nfx",
     "watchLinks": [
       {
+        "name": "YouTube",
+        "url": "https://www.youtube.com/watch?v=C7dirlzNesI"
+      },
+      {
         "name": "Netflix",
         "url": "https://www.netflix.com/search?q=Puffin%20Rock"
       }
-    ]
+    ],
+    "youtubeId": "C7dirlzNesI",
+    "videoLabel": "Збірка серій з офіційного каналу · 4 хв"
   },
   {
     "id": "deniel-tayher",
@@ -357,10 +365,16 @@ const MOVIES = [
     "service": "nfx",
     "watchLinks": [
       {
+        "name": "YouTube",
+        "url": "https://www.youtube.com/watch?v=-4QhLYWr9rM"
+      },
+      {
         "name": "Netflix",
         "url": "https://www.netflix.com/search?q=My%20Little%20Pony%3A%20Friendship%20Is%20Magic"
       }
-    ]
+    ],
+    "youtubeId": "-4QhLYWr9rM",
+    "videoLabel": "Найкращі серії з офіційного каналу · 43 хв"
   },
   {
     "id": "miy-susid-totoro",
@@ -1940,6 +1954,104 @@ const MOVIES = [
       {
         "name": "YouTube",
         "url": "https://www.youtube.com/watch?v=kNw8V_Fkw28"
+      }
+    ]
+  },
+  {
+    "id": "km-neskoreni",
+    "title": "Книга-мандрівка: Нескорені",
+    "originalTitle": "«Книга-мандрівка. Нескорені» | Всі серії",
+    "poster": "https://i.ytimg.com/vi/JVB-xNZ5DYM/hqdefault.jpg",
+    "youtubeId": "JVB-xNZ5DYM",
+    "year": 2022,
+    "country": "Україна",
+    "age": "9+ років",
+    "ageMin": 9,
+    "family": false,
+    "format": "full",
+    "duration": "72 хв",
+    "categories": [
+      "Розвиваючі",
+      "Українські"
+    ],
+    "themes": [
+      "brave",
+      "kind"
+    ],
+    "description": "Повна збірка спецпроєкту «Нескорені» — анімовані історії про українські міста й людей, які вистояли під час війни.",
+    "value": "Понад годину українською, безкоштовно й без реклами всередині. Мова про війну пряма, тому це не фонове відео: дивитися варто разом і бути готовим до питань. Молодшим за девʼять років зарано.",
+    "question": "Що, на твою думку, робить людину нескореною?",
+    "service": "ytua",
+    "watchLinks": [
+      {
+        "name": "YouTube",
+        "url": "https://www.youtube.com/watch?v=JVB-xNZ5DYM"
+      }
+    ]
+  },
+  {
+    "id": "km-mista",
+    "title": "Книга-мандрівка: Міста",
+    "originalTitle": "«Книга-мандрівка» | МІСТА",
+    "poster": "https://i.ytimg.com/vi/_3JuIFWaSBQ/hqdefault.jpg",
+    "youtubeId": "_3JuIFWaSBQ",
+    "year": 2022,
+    "country": "Україна",
+    "age": "3–6 років",
+    "ageMin": 6,
+    "family": true,
+    "format": "series",
+    "duration": "25 хв",
+    "categories": [
+      "Короткометражки",
+      "Розвиваючі",
+      "Українські"
+    ],
+    "themes": [
+      "self",
+      "kind"
+    ],
+    "description": "Збірка серій про різні українські міста поспіль — зручно, коли хочеться не одну серію, а цілий вечір.",
+    "value": "Двадцять пʼять хвилин замість чотирьох: той самий формат, але без потреби щоразу вмикати наступну серію. Добре працює як тло для малювання чи конструктора.",
+    "question": "Яке місто з цієї збірки ти хотів би відвідати?",
+    "service": "ytua",
+    "watchLinks": [
+      {
+        "name": "YouTube",
+        "url": "https://www.youtube.com/watch?v=_3JuIFWaSBQ"
+      }
+    ]
+  },
+  {
+    "id": "km-krym",
+    "title": "Книга-мандрівка: Крим — це Україна",
+    "originalTitle": "«Книга-мандрівка. Крим – це Україна»",
+    "poster": "https://i.ytimg.com/vi/hS6DX6-uuvg/hqdefault.jpg",
+    "youtubeId": "hS6DX6-uuvg",
+    "year": 2022,
+    "country": "Україна",
+    "age": "6–9 років",
+    "ageMin": 8,
+    "family": true,
+    "format": "series",
+    "duration": "11 хв",
+    "categories": [
+      "Короткометражки",
+      "Розвиваючі",
+      "Українські"
+    ],
+    "themes": [
+      "self",
+      "brave"
+    ],
+    "description": "Одинадцять хвилин про півострів: хто там жив тисячі років, що таке Кримське ханство і чому Крим — українська земля.",
+    "value": "Складну тему подано через історію та географію, без лозунгів. Згадується окупація, тому краще дивитися поруч і пояснювати, якщо дитина питатиме.",
+    "question": "Що нового ти дізнався про Крим?",
+    "service": "ytua",
+    "watchLinks": [
+      {
+        "name": "YouTube",
+        "url": "https://www.youtube.com/watch?v=hS6DX6-uuvg"
       }
     ]
   }
