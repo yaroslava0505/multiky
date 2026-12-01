@@ -160,8 +160,8 @@ def bar(prefix, current=""):
 
 def site_footer(prefix):
     return (f'<footer class="site"><div class="wrap">'
-            f'<p>Каталог для батьків і вихователів: 42 мультфільми й серіали, '
-            f'посортовані за темами. Вік — орієнтир, а не правило.</p>'
+            f'<p>Каталог для батьків і вихователів: {len(ITEMS)} мультфільмів і серіалів, '
+            f'посортованих за темами. Вік — орієнтир, а не правило.</p>'
             f'<p><a href="{e(prefix)}pro/">Як складений каталог і де це дивитися в Україні</a></p>'
             f'</div></footer>')
 
@@ -204,6 +204,14 @@ def where_line(it):
             f'<i>{e(sv["note"])}</i></p>')
 
 
+def also_poster(o):
+    """Постер у блоці «Ще про…» — сусідні картки лежать поруч у /mult/."""
+    if not has_art(o):
+        return ""
+    return (f'<a class="theme-poster" href="../{e(o["slug"])}/" tabindex="-1" aria-hidden="true">'
+            f'<img src="{e(poster_src(o, "../../"))}" alt="" loading="lazy"></a>')
+
+
 def card(it, prefix, tag="h2"):
     main = it["th"][0]
     orig = (f'<p class="orig">{e(it["o"])}</p>') if it["o"] != it["t"] else ""
@@ -238,7 +246,7 @@ def build_home():
         shell = shell.replace(f'src="{name}"', f'src="{name}?v={ASSET_V}"')
     body = head(
         "Мультфільми за темами — що подивитися ввечері",
-        "42 мультфільми й серіали для дітей: обирайте за темою, віком і форматом. "
+        f"{len(ITEMS)} мультфільмів і серіалів для дітей: обирайте за темою, віком і форматом. "
         "Для кожного — чим корисний, де легально дивитися в Україні та що спитати "
         "в дитини після перегляду.",
         "", "",
@@ -312,7 +320,8 @@ def build_item(it):
     if others:
         also = (f'<section class="also"><h2>Ще про {e(main["gen"])}</h2><div class="also-grid">'
                 + "".join(
-                    f'<article style="--c:var(--t-{o["th"][0]})">{meta_line(o)}'
+                    f'<article style="--c:var(--t-{o["th"][0]})">'
+                    f'{also_poster(o)}{meta_line(o)}'
                     f'<h3 class="t"><a href="../{o["slug"]}/">{e(o["t"])}</a></h3>'
                     f'<p class="desc">{e(o["desc"])}</p></article>' for o in others)
                 + '</div></section>')
