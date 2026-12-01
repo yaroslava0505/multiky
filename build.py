@@ -10,6 +10,7 @@
 Адресу сайту задайте у SITE_URL — від неї залежать canonical і sitemap.xml.
 """
 import hashlib, io, json, os, re, shutil, html
+from urllib.parse import urljoin
 from datetime import date
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -72,6 +73,8 @@ def asset_version():
 ASSET_V = asset_version()
 POSTERS = available_posters()
 META, MOVIES = load_data_js()
+with open(os.path.join(ROOT, "src", "stills.json"), encoding="utf-8") as gallery_file:
+    STILLS = json.load(gallery_file)
 THEMES = META["themes"]
 SERVICES = META["services"]
 
@@ -80,7 +83,7 @@ ITEMS = [{
     "slug": m["id"], "t": m["title"], "o": m["originalTitle"], "y": m["year"],
     "co": m["country"], "f": "series" if m["format"] in ("short", "series") else "film",
     "d": m["duration"], "age": m["ageMin"], "th": m["themes"], "desc": m["description"],
-    "more": m["value"], "ask": m["question"], "story": m.get("story", ""), "sv": m["service"], "poster": m["poster"], "yt": m.get("youtubeId"),
+    "more": m["value"], "ask": m["question"], "story": m.get("story", ""), "sv": m["service"], "poster": m["poster"], "yt": m.get("youtubeId"), "links": m.get("watchLinks", []), "format": m["format"],
 } for m in MOVIES]
 TH = {t["k"]: t for t in THEMES}
 pages = []  # (шлях, пріоритет) для sitemap
@@ -103,8 +106,10 @@ def theme_count(k):
     return sum(1 for i in ITEMS if k in i["th"])
 
 
-def head(title, desc, prefix, path, extra=""):
+def head(title, desc, prefix, path, extra="", image=None, image_alt=None):
     canon = SITE_URL.rstrip("/") + "/" + path if "ЗАМІНІТЬ" not in SITE_URL else ""
+    image = image or f"{SITE_URL}/art/hero.webp"
+    image_alt = image_alt or SITE_NAME
     tags = [
         '<!doctype html>',
         '<html lang="uk">',
@@ -118,6 +123,13 @@ def head(title, desc, prefix, path, extra=""):
         '<meta property="og:type" content="website">',
         f'<meta property="og:site_name" content="{e(SITE_NAME)}">',
         '<meta property="og:locale" content="uk_UA">',
+        f'<meta property="og:image" content="{e(image)}">',
+        f'<meta property="og:image:alt" content="{e(image_alt)}">',
+        '<meta name="twitter:card" content="summary_large_image">',
+        f'<meta name="twitter:title" content="{e(title)}">',
+        f'<meta name="twitter:description" content="{e(desc)}">',
+        f'<meta name="twitter:image" content="{e(image)}">',
+        f'<meta name="twitter:image:alt" content="{e(image_alt)}">',
     ]
     if canon:
         tags += [f'<link rel="canonical" href="{e(canon)}">',
@@ -298,22 +310,60 @@ def build_theme(t):
 def build_item(it):
     main = TH[it["th"][0]]
     sv = SERVICES[it["sv"]]
-    kind = "Серіал" if it["f"] == "series" else "Мультфільм"
-    title = f'{it["t"]} ({it["y"]}) — про що і з якого віку'
-    desc = it["desc"][:155]
-    schema = {
-        "@context": "https://schema.org",
+    kind = {"series": "Серіал", "short": "Короткі серії", "full": "Мультфільм"}.get(
+        it["format"], "Мультфільм"
+    )
+    title = f'{it["t"]} ({it["y"]}) — від {it["age"]} років, про що і де дивитися'
+    intro = f'{it["t"]} ({it["y"]}), {it["age"]}+, {it["d"]}. '
+    summary = " ".join(it["desc"].split())
+    if len(intro + summary) > 158:
+        summary = summary[:157 - len(intro)].rsplit(" ", 1)[0].rstrip(".,;:") + "…"
+    desc = intro + summary
+    path = f'mult/{it["slug"]}/'
+    canonical = f"{SITE_URL}/{path}"
+    gallery = STILLS.get(it["slug"], {})
+    frames = gallery.get("images", [])
+    poster = urljoin(f"{SITE_URL}/", poster_src(it)) if has_art(it) else None
+    share = frames[0] if frames else poster
+    if frames:
+        source = gallery["source"]
+        host = source.split("/")[2]
+        source_name = {
+            "www.ghibli.jp": "Studio Ghibli",
+            "www.themoviedb.org": "TMDB",
+            "www.youtube.com": "відео на YouTube",
+        }.get(host, "Джерело")
+    image_alt = f'Кадр — {it["t"]}' if frames else f'Ілюстрація — {it["t"]}'
+    media = {
         "@type": "TVSeries" if it["f"] == "series" else "Movie",
         "name": it["t"],
         "alternateName": it["o"],
         "datePublished": str(it["y"]),
-        "countryOfOrigin": it["co"],
-        "inLanguage": "uk",
-        "genre": ["Animation"] + [TH[k]["label"] for k in it["th"]],
+        "countryOfOrigin": {"@type": "Country", "name": it["co"]},
+        "genre": ["Animation"],
         "description": it["desc"],
     }
+    if share:
+        media["image"] = frames or [share]
+    minutes = re.search(r"(\d+)\s*хв", it["d"])
+    if minutes and it["f"] != "series":
+        media["duration"] = f"PT{minutes[1]}M"
+    crumbs = [
+        ("Каталог", f"{SITE_URL}/"),
+        (main["label"], f'{SITE_URL}/temy/{main["slug"]}/'),
+        (it["t"], canonical),
+    ]
+    schema = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "@id": canonical, "url": canonical, "name": title,
+         "inLanguage": "uk", "description": desc, "mainEntity": media,
+         "breadcrumb": {"@id": canonical + "#breadcrumbs"}},
+        {"@type": "BreadcrumbList", "@id": canonical + "#breadcrumbs", "itemListElement": [
+            {"@type": "ListItem", "position": index, "name": name, "item": url}
+            for index, (name, url) in enumerate(crumbs, 1)
+        ]},
+    ]}
     ld = ('<script type="application/ld+json">'
-          + json.dumps(schema, ensure_ascii=False) + '</script>')
+          + json.dumps(schema, ensure_ascii=False).replace("<", "\\u003c") + '</script>')
     others = [x for x in ITEMS if x["slug"] != it["slug"] and it["th"][0] in x["th"]]
     others = sorted(others, key=lambda x: abs(x["age"] - it["age"]))[:3]
     also = ""
@@ -332,51 +382,68 @@ def build_item(it):
         f'title="Відеоплеєр YouTube" allowfullscreen '
         f'allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen">'
         f'</iframe></div>') if it.get("yt") else ""
-    story = f'<p>{e(it["story"])}</p>' if it.get("story") else ""
-    poster_img = (f'<img src="{e(poster_src(it, "../../"))}" alt="" loading="lazy" '
-                  f'onerror="this.remove()">') if has_art(it) else ""
-    body = f"""{head(title, desc, "../../", f'mult/{it["slug"]}/', extra=ld)}
+    story = f'<p>{e(it["story"])}</p>' if it["story"] else ""
+    cover_src = frames[0] if frames else poster
+    cover = (
+        f'<figure class="film-cover"><img src="{e(cover_src)}" alt="{e(image_alt)}" fetchpriority="high">'
+        f'<figcaption>{"Кадр" if frames else "Ілюстрація каталогу"}'
+        + (f' · <a href="{e(source)}">{e(source_name)}</a>' if frames else "")
+        + '</figcaption></figure>'
+    ) if cover_src else ""
+    stills = ""
+    if len(frames) > 1:
+        stills = (
+            '<section class="film-gallery" aria-labelledby="film-gallery-title">'
+            '<h2 id="film-gallery-title">Кадри</h2><div class="film-stills">'
+            + "".join(
+                f'<a href="{e(url)}"><img src="{e(url)}" loading="lazy" decoding="async" '
+                f'alt="{e(it["t"])} — кадр {n}"></a>' for n, url in enumerate(frames[1:], 2)
+            )
+            + '</div></section>'
+        )
+    watch_links = "".join(
+        f'<a class="btn-ghost" href="{e(link["url"])}">{e(link["name"])}</a>'
+        for link in it["links"]
+    )
+    body = f"""{head(title, desc, "../../", path, extra=ld, image=share, image_alt=image_alt)}
 {bar("../../")}
-<div class="wrap">
-<header class="page-head">
-  <p class="eyebrow"><a href="../../">Каталог</a> · <a href="../../temy/{main["slug"]}/">{e(main["label"])}</a> · {kind.lower()}</p>
+<main class="wrap film-page">
+<header class="page-head film-heading">
+  <nav class="eyebrow" aria-label="Навігаційний шлях"><a href="../../">Каталог</a> · <a href="../../temy/{main["slug"]}/">{e(main["label"])}</a></nav>
   <h1>{e(it["t"])}</h1>
   {orig}
+  <ul class="film-facts" aria-label="Про мультфільм">
+    <li>{it["age"]}+ <span>орієнтир</span></li><li>{e(it["d"])}</li><li>{kind}</li><li>{it["y"]}</li><li>{e(it["co"])}</li>
+  </ul>
 </header>
-<div class="detail">
-  <div class="body">
+<div class="film-layout">
+  <div class="film-main">
+    {cover}
+    {stills}
+    <section class="film-description">
+      <h2>Про що історія</h2>
+      <p>{e(it["desc"])}</p>
+      {story}
+      <p>{e(it["more"])}</p>
+      {tags_line(it, "../../")}
+    </section>
     {player}
-    <p class="first">{e(it["desc"])}</p>
-    {story}
-    <p>{e(it["more"])}</p>
-    {tags_line(it, "../../")}
-    <div class="askbox" style="--c:var(--t-{it["th"][0]})">
-      <span>Питання після перегляду</span>
-      <p>{e(it["ask"])}</p>
-    </div>
   </div>
-  <aside class="card">
-    <div class="poster poster-detail" style="--c:var(--t-{it["th"][0]})"
-      data-letter="{e(it["t"].strip()[0])}">
-      {poster_img}
-    </div>
-    <h2>Коротко</h2>
-    <dl class="facts">
-      <dt>Рік</dt><dd>{it["y"]}</dd>
-      <dt>Країна</dt><dd>{e(it["co"])}</dd>
-      <dt>Формат</dt><dd>{kind}</dd>
-      <dt>Триває</dt><dd>{e(it["d"])}</dd>
-      <dt>Вік</dt><dd>{it["age"]}+ (орієнтир)</dd>
-    </dl>
-    <div class="watch">
+  <aside class="film-aside">
+    <section class="film-question" style="--c:var(--t-{it["th"][0]})">
+      <h2>Після перегляду</h2>
+      <p>{e(it["ask"])}</p>
+    </section>
+    <section class="film-watch">
       <h2>Де дивитися в Україні</h2>
-      <b>{e(sv["n"])}</b>
-      <i>{e(sv["note"])}</i>
-    </div>
+      <p><strong>{e(sv["n"])}</strong></p>
+      <p>{e(sv["note"])}</p>
+      <div class="film-watch-links">{watch_links}</div>
+    </section>
   </aside>
 </div>
 {also}
-</div>
+</main>
 {site_footer("../../")}
 </body>
 </html>
@@ -462,7 +529,8 @@ def build_about():
 
 
 def build_404():
-    body = f"""{head("Сторінку не знайдено", "Такої сторінки немає.", "", "404.html")}
+    noindex = '<meta name="robots" content="noindex">'
+    body = f"""{head("Сторінку не знайдено", "Такої сторінки немає.", "", "404.html", extra=noindex)}
 {bar("")}
 <div class="wrap">
 <header class="page-head">
