@@ -359,6 +359,7 @@ footer.site p{margin:0;max-width:70ch}
   font-variant-numeric:tabular-nums
 }
 .modal-desc{margin:6px 0 0;font-size:17px;line-height:1.5}
+.modal-story{margin:2px 0 0;font-size:15.5px;line-height:1.55;color:var(--ink-soft)}
 .modal-value,.modal-ask{border-left:3px solid var(--accent);padding:2px 0 2px 14px;margin-top:6px}
 .modal-ask{border-left-color:#dcbfa5}
 .modal-value h3,.modal-ask h3{

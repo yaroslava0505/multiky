@@ -259,6 +259,7 @@
       (m.originalTitle !== m.title ? `<p class="orig">${esc(m.originalTitle)}</p>` : "") +
       `<p class="modal-meta">${m.year} · ${esc(m.country)} · ${esc(m.duration)}</p>` +
       `<p class="modal-desc">${esc(m.description)}</p>` +
+      (m.story ? `<p class="modal-story">${esc(m.story)}</p>` : "") +
       `<section class="modal-value"><h3>Чим корисний мультфільм</h3><p>${esc(m.value)}</p></section>` +
       `<section class="modal-ask"><h3>Питання після перегляду</h3><p>${esc(m.question)}</p></section>` +
       `<div class="pills">` +

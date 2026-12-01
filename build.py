@@ -80,7 +80,7 @@ ITEMS = [{
     "slug": m["id"], "t": m["title"], "o": m["originalTitle"], "y": m["year"],
     "co": m["country"], "f": "series" if m["format"] in ("short", "series") else "film",
     "d": m["duration"], "age": m["ageMin"], "th": m["themes"], "desc": m["description"],
-    "more": m["value"], "ask": m["question"], "sv": m["service"], "poster": m["poster"], "yt": m.get("youtubeId"),
+    "more": m["value"], "ask": m["question"], "story": m.get("story", ""), "sv": m["service"], "poster": m["poster"], "yt": m.get("youtubeId"),
 } for m in MOVIES]
 TH = {t["k"]: t for t in THEMES}
 pages = []  # (шлях, пріоритет) для sitemap
@@ -323,6 +323,7 @@ def build_item(it):
         f'title="Відеоплеєр YouTube" allowfullscreen '
         f'allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen">'
         f'</iframe></div>') if it.get("yt") else ""
+    story = f'<p>{e(it["story"])}</p>' if it.get("story") else ""
     poster_img = (f'<img src="{e(poster_src(it, "../../"))}" alt="" loading="lazy" '
                   f'onerror="this.remove()">') if has_art(it) else ""
     body = f"""{head(title, desc, "../../", f'mult/{it["slug"]}/', extra=ld)}
@@ -337,6 +338,7 @@ def build_item(it):
   <div class="body">
     {player}
     <p class="first">{e(it["desc"])}</p>
+    {story}
     <p>{e(it["more"])}</p>
     {tags_line(it, "../../")}
     <div class="askbox" style="--c:var(--t-{it["th"][0]})">
