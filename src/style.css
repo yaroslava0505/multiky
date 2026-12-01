@@ -553,9 +553,7 @@ footer.site p{margin:0;max-width:70ch}
   overflow:hidden
 }
 .theme-tile img{
-  display:block;width:100%;height:auto;aspect-ratio:2.6;object-fit:cover;object-position:center top;
-  filter:grayscale(1) contrast(.82);
-  mix-blend-mode:multiply;opacity:.49
+  display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center
 }
 .theme-tile-name{
   display:flex;align-items:center;min-height:40px;padding:5px 8px;

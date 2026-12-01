@@ -136,7 +136,7 @@
     button.replaceChildren(name, tick);
     if (HAS_POSTER.has(theme.k)) {
       const art = document.createElement("img");
-      art.src = `art/${theme.k}.webp`;
+      art.src = `art/${theme.k}.webp?v=landscapes`;
       art.alt = "";
       art.width = 360;
       art.height = 152;
