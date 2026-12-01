@@ -591,3 +591,23 @@ footer.site p{margin:0;max-width:70ch}
   .theme-tile-name{font-size:12px;padding-inline:4px}
 }
 @media(max-width:360px){.theme-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- стан фільтрів ---------- */
+.quick-filter.is-active > summary{
+  border-color:var(--focus);background:#ffe5be;color:var(--ink);font-weight:600
+}
+.quick-filter.is-active > summary .filter-value{color:var(--accent-text)}
+.active-filters{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.active-filters[hidden]{display:none}
+.active-chip{
+  display:inline-flex;align-items:center;gap:7px;cursor:pointer;
+  border:1px solid var(--accent);border-radius:999px;background:var(--accent);
+  color:var(--accent-ink);padding:5px 10px 5px 12px;
+  font-family:var(--body);font-size:13.5px;line-height:1.2
+}
+.active-chip .x{
+  display:grid;place-items:center;width:16px;height:16px;border-radius:50%;
+  background:#36190f26;font-size:13px;line-height:1
+}
+.active-chip:hover{filter:brightness(.95)}
+.active-chip:hover .x{background:#36190f40}

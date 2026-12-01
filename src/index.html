@@ -58,10 +58,12 @@ __BAR__
       </div>
       <button type="button" class="btn-random" id="random">Випадковий мультик</button>
       <details class="quick-filter category-filter">
-        <summary>Категорії</summary>
+        <summary>Категорії <span class="filter-value">Усі категорії</span></summary>
         <div class="chips" id="f-cat"></div>
       </details>
     </div>
+    <div class="active-filters" id="active-filters" hidden
+      role="group" aria-label="Обрані фільтри"></div>
     <div class="result-bar">
       <p class="count" id="count" role="status" aria-live="polite"></p>
       <button type="button" class="reset" id="reset" hidden>Скинути фільтри</button>

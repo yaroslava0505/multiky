@@ -79,9 +79,10 @@
       if (state.tab === "fav" && !favs.has(m.id)) return false;
       if (!matchAge(m)) return false;
       if (state.service.size && !state.service.has(META.services[m.service].g)) return false;
-      if (state.cat.size && ![...state.cat].every((c) => m.categories.includes(c))) return false;
+      // у межах однієї групи — АБО, між групами — І
+      if (state.cat.size && !m.categories.some((c) => state.cat.has(c))) return false;
       if (state.fmt.size && !state.fmt.has(m.format)) return false;
-      if (state.theme.size && ![...state.theme].every((k) => m.themes.includes(k))) return false;
+      if (state.theme.size && !m.themes.some((k) => state.theme.has(k))) return false;
       return matchSearch(m);
     }).sort((a, b) => order(a) - order(b) || a.ageMin - b.ageMin || a.title.localeCompare(b.title, "uk"));
 
@@ -97,7 +98,7 @@
       render();
     });
     box.appendChild(b);
-    filterButtons.push({ button: b, set, value });
+    filterButtons.push({ button: b, set, value, label });
     return b;
   };
 
@@ -106,6 +107,7 @@
     { id: "f-age", set: state.age, empty: "Усі вікові групи" },
     { id: "f-fmt", set: state.fmt, empty: "Усі формати" },
     { id: "f-service", set: state.service, empty: "Усі сервіси" },
+    { id: "f-cat", set: state.cat, empty: "Усі категорії" },
   ];
   META.ageGroups.forEach((g) => chip(g, state.age, g, $("f-age")));
   META.categories.forEach((c) => chip(c, state.cat, c, $("f-cat")));
@@ -118,6 +120,12 @@
     chip(label, state.service, key, $("f-service")));
   chip("Короткі серії", state.fmt, "short", $("program-formats"));
   chip("Повнометражні фільми", state.fmt, "full", $("program-formats"));
+
+  // порядок, у якому показуємо обрані фільтри під панеллю
+  const GROUPS = [
+    ["theme", state.theme], ["age", state.age], ["cat", state.cat],
+    ["fmt", state.fmt], ["service", state.service],
+  ];
 
   const allThemes = $("all-themes");
   allThemes.addEventListener("click", () => { state.theme.clear(); render(); });
@@ -174,6 +182,51 @@
       `aria-label="Детальніше про «${esc(m.title)}»">Детальніше <span aria-hidden="true">→</span></button>` +
       `</div></article>`
     );
+  };
+
+  /* ---------- поведінка випадайок ---------- */
+  const dropdowns = [...document.querySelectorAll(".quick-filter")];
+  dropdowns.forEach((d) =>
+    d.addEventListener("toggle", () => {
+      if (d.open) dropdowns.forEach((other) => { if (other !== d) other.open = false; });
+    }));
+  document.addEventListener("click", (ev) => {
+    if (!ev.target.closest(".quick-filter")) dropdowns.forEach((d) => { d.open = false; });
+  });
+  document.addEventListener("keydown", (ev) => {
+    if (ev.key !== "Escape") return;
+    const opened = dropdowns.filter((d) => d.open);
+    if (!opened.length) return;
+    opened.forEach((d) => { d.open = false; });
+    if (!modal.open) opened[0].querySelector("summary").focus();
+  });
+
+  /* ---------- рядок «обрано зараз» ---------- */
+  const activeBox = $("active-filters");
+
+  const renderActive = () => {
+    const chips = [];
+    if (state.q) chips.push({ label: `Пошук: «${state.q}»`, clear: () => {
+      state.q = ""; $("q").value = "";
+    }});
+    GROUPS.forEach(([, set]) => {
+      set.forEach((value) => {
+        const entry = filterButtons.find((x) => x.set === set && x.value === value);
+        chips.push({ label: entry ? entry.label : value, clear: () => set.delete(value) });
+      });
+    });
+    activeBox.hidden = !chips.length;
+    activeBox.replaceChildren();
+    chips.forEach(({ label, clear }) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "active-chip";
+      b.innerHTML = `<span></span><span class="x" aria-hidden="true">×</span>`;
+      b.firstChild.textContent = label;
+      b.setAttribute("aria-label", `Прибрати фільтр: ${label}`);
+      b.addEventListener("click", () => { clear(); render(); });
+      activeBox.appendChild(b);
+    });
   };
 
   /* ---------- модальне вікно ---------- */
@@ -295,10 +348,13 @@
     filterButtons.forEach(({ button, set, value }) =>
       button.setAttribute("aria-pressed", set.has(value)));
     quickFilters.forEach(({ id, set, empty }) => {
-      const label = $(id).parentElement.querySelector(".filter-value");
+      const box = $(id).parentElement;
+      const label = box.querySelector(".filter-value");
       const selected = filterButtons.find((entry) => entry.set === set && set.has(entry.value));
-      label.textContent = set.size > 1 ? `Обрано: ${set.size}` : selected?.button.textContent || empty;
+      label.textContent = set.size > 1 ? `Обрано: ${set.size}` : selected?.label || empty;
+      box.classList.toggle("is-active", set.size > 0);
     });
+    renderActive();
     $("empty").hidden = n > 0 || (state.tab === "fav" && !anyFilter());
     $("grid").innerHTML = list.map(cardHTML).join("");
     $("fav-count").textContent = favs.size;
