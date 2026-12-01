@@ -118,9 +118,20 @@ const CATALOG_META = {
       "n": "Прокат: Megogo, Apple TV",
       "note": "часто лише з субтитрами",
       "g": "rent"
+    },
+    "ytua": {
+      "n": "YouTube",
+      "note": "безкоштовно, українською",
+      "g": "free"
+    },
+    "ytfree": {
+      "n": "YouTube",
+      "note": "безкоштовно, англійською з субтитрами",
+      "g": "free"
     }
   },
   "categories": [
+    "Короткометражки",
     "Розвиваючі",
     "Емоційний інтелект",
     "Пригоди",
@@ -1601,6 +1612,334 @@ const MOVIES = [
       {
         "name": "Megogo",
         "url": "https://megogo.net/ua/search-extended?q=%D0%92%D0%B8%D0%BA%D1%80%D0%B0%D0%B4%D0%B5%D0%BD%D0%B0%20%D0%BF%D1%80%D0%B8%D0%BD%D1%86%D0%B5%D1%81%D0%B0"
+      }
+    ]
+  },
+  {
+    "id": "km-kyiv",
+    "title": "Книга-мандрівка: Київ",
+    "originalTitle": "Книга-мандрівка. Україна | КИЇВ",
+    "poster": "https://i.ytimg.com/vi/pzOm7cf046E/hqdefault.jpg",
+    "youtubeId": "pzOm7cf046E",
+    "year": 2020,
+    "country": "Україна",
+    "age": "3–6 років",
+    "ageMin": 6,
+    "family": true,
+    "format": "short",
+    "duration": "4 хв",
+    "categories": [
+      "Короткометражки",
+      "Розвиваючі",
+      "Українські"
+    ],
+    "themes": [
+      "self",
+      "kind"
+    ],
+    "description": "Чотири хвилини про те, звідки взявся Київ: князі, Поділ, каштани й історії, які ховаються у звичних вулицях.",
+    "value": "Коротко, швидко й українською — добре заходить дітям, які не витримують довгих фільмів. Після серії місто перестає бути просто місцем, де ви живете, і стає історією.",
+    "question": "Що нового ти дізнався про Київ, чого не знав?",
+    "service": "ytua",
+    "watchLinks": [
+      {
+        "name": "YouTube",
+        "url": "https://www.youtube.com/watch?v=pzOm7cf046E"
+      }
+    ]
+  },
+  {
+    "id": "km-kharkiv",
+    "title": "Книга-мандрівка: Харків",
+    "originalTitle": "Книга-мандрівка. Україна | ХАРКІВ",
+    "poster": "https://i.ytimg.com/vi/F0v0B0ICjLE/hqdefault.jpg",
+    "youtubeId": "F0v0B0ICjLE",
+    "year": 2020,
+    "country": "Україна",
+    "age": "3–6 років",
+    "ageMin": 6,
+    "family": true,
+    "format": "short",
+    "duration": "4 хв",
+    "categories": [
+      "Короткометражки",
+      "Розвиваючі",
+      "Українські"
+    ],
+    "themes": [
+      "self",
+      "kind"
+    ],
+    "description": "Місто студентів, винахідників і найбільшої площі Європи — за три з половиною хвилини.",
+    "value": "Показує Харків як місто науки й молоді, а не лише як рядок у новинах. Хороший привід поговорити про те, що українські міста різні.",
+    "question": "Чим Харків не схожий на наше місто?",
+    "service": "ytua",
+    "watchLinks": [
+      {
+        "name": "YouTube",
+        "url": "https://www.youtube.com/watch?v=F0v0B0ICjLE"
+      }
+    ]
+  },
+  {
+    "id": "km-chernihiv",
+    "title": "Книга-мандрівка: Чернігів",
+    "originalTitle": "Книга-мандрівка. Україна | ЧЕРНІГІВ",
+    "poster": "https://i.ytimg.com/vi/9qgTYDZ5nG0/hqdefault.jpg",
+    "youtubeId": "9qgTYDZ5nG0",
+    "year": 2020,
+    "country": "Україна",
+    "age": "3–6 років",
+    "ageMin": 6,
+    "family": true,
+    "format": "short",
+    "duration": "4 хв",
+    "categories": [
+      "Короткометражки",
+      "Розвиваючі",
+      "Українські"
+    ],
+    "themes": [
+      "self",
+      "kind"
+    ],
+    "description": "Одне з найдавніших міст країни: вали, собори й легенди, яким понад тисячу років.",
+    "value": "Тисяча років історії в чотирьох хвилинах — дитина бачить, що «давно» буває дуже давно. Анімація яскрава, темп швидкий.",
+    "question": "Що в Чернігові збереглося ще з часів князів?",
+    "service": "ytua",
+    "watchLinks": [
+      {
+        "name": "YouTube",
+        "url": "https://www.youtube.com/watch?v=9qgTYDZ5nG0"
+      }
+    ]
+  },
+  {
+    "id": "km-mykolaiv",
+    "title": "Книга-мандрівка: Миколаїв",
+    "originalTitle": "Книга-мандрівка. Україна | МИКОЛАЇВ",
+    "poster": "https://i.ytimg.com/vi/0e-_p6zIurs/hqdefault.jpg",
+    "youtubeId": "0e-_p6zIurs",
+    "year": 2020,
+    "country": "Україна",
+    "age": "3–6 років",
+    "ageMin": 6,
+    "family": true,
+    "format": "short",
+    "duration": "5 хв",
+    "categories": [
+      "Короткометражки",
+      "Розвиваючі",
+      "Українські"
+    ],
+    "themes": [
+      "self",
+      "kind"
+    ],
+    "description": "Місто корабелів: як на березі Південного Бугу будували флот і хто такі миколаївські майстри.",
+    "value": "Серія про працю й ремесло — рідкісна тема в мультфільмах. Добре для дітей, яким цікаво, як щось влаштоване.",
+    "question": "Що треба вміти, щоб побудувати корабель?",
+    "service": "ytua",
+    "watchLinks": [
+      {
+        "name": "YouTube",
+        "url": "https://www.youtube.com/watch?v=0e-_p6zIurs"
+      }
+    ]
+  },
+  {
+    "id": "km-sumy",
+    "title": "Книга-мандрівка: Суми",
+    "originalTitle": "Книга-мандрівка. Україна | СУМИ",
+    "poster": "https://i.ytimg.com/vi/QyuMLNWfotE/hqdefault.jpg",
+    "youtubeId": "QyuMLNWfotE",
+    "year": 2020,
+    "country": "Україна",
+    "age": "3–6 років",
+    "ageMin": 6,
+    "family": true,
+    "format": "short",
+    "duration": "4 хв",
+    "categories": [
+      "Короткометражки",
+      "Розвиваючі",
+      "Українські"
+    ],
+    "themes": [
+      "self",
+      "kind"
+    ],
+    "description": "Звідки пішла назва міста, до чого тут три сумки й чим славиться Сумщина.",
+    "value": "Найлегша серія добірки: багато жартів і майже жодної важкої теми. Можна ставити наймолодшим із тих, кому вже цікаві слова й назви.",
+    "question": "Як ти думаєш, звідки беруться назви міст?",
+    "service": "ytua",
+    "watchLinks": [
+      {
+        "name": "YouTube",
+        "url": "https://www.youtube.com/watch?v=QyuMLNWfotE"
+      }
+    ]
+  },
+  {
+    "id": "km-zaporizhzhia",
+    "title": "Книга-мандрівка: Запоріжжя",
+    "originalTitle": "Книга-мандрівка. Україна | ЗАПОРІЖЖЯ",
+    "poster": "https://i.ytimg.com/vi/SKp7nweiBLI/hqdefault.jpg",
+    "youtubeId": "SKp7nweiBLI",
+    "year": 2020,
+    "country": "Україна",
+    "age": "6–9 років",
+    "ageMin": 7,
+    "family": true,
+    "format": "short",
+    "duration": "4 хв",
+    "categories": [
+      "Короткометражки",
+      "Розвиваючі",
+      "Українські"
+    ],
+    "themes": [
+      "brave",
+      "self"
+    ],
+    "description": "Хортиця, козаки й пороги Дніпра — про місто, яке почалося з острова посеред річки.",
+    "value": "Козацька тема подана без пафосу: є побут, правила життя на Січі й гумор. Згадується війна, тому молодшим краще дивитися разом.",
+    "question": "Які правила були в козаків і навіщо вони потрібні?",
+    "service": "ytua",
+    "watchLinks": [
+      {
+        "name": "YouTube",
+        "url": "https://www.youtube.com/watch?v=SKp7nweiBLI"
+      }
+    ]
+  },
+  {
+    "id": "km-kyivska-rus",
+    "title": "Книга-мандрівка: Київська Русь",
+    "originalTitle": "Київська Русь. Збірка серій",
+    "poster": "https://i.ytimg.com/vi/yrIqBmn5Fbw/hqdefault.jpg",
+    "youtubeId": "yrIqBmn5Fbw",
+    "year": 2020,
+    "country": "Україна",
+    "age": "6–9 років",
+    "ageMin": 7,
+    "family": true,
+    "format": "series",
+    "duration": "19 хв",
+    "categories": [
+      "Короткометражки",
+      "Розвиваючі",
+      "Українські"
+    ],
+    "themes": [
+      "brave",
+      "self"
+    ],
+    "description": "Збірка серій про князів, літописи й те, як виглядала держава тисячу років тому.",
+    "value": "Фактично мультиплікований урок історії на двадцять хвилин — зручно, коли треба зайняти дитину чимось не порожнім. Добре лягає перед шкільною темою про Київську Русь.",
+    "question": "Хто з князів сподобався тобі найбільше і чим?",
+    "service": "ytua",
+    "watchLinks": [
+      {
+        "name": "YouTube",
+        "url": "https://www.youtube.com/watch?v=yrIqBmn5Fbw"
+      }
+    ]
+  },
+  {
+    "id": "km-krymski-tatary",
+    "title": "Книга-мандрівка: Кримські татари",
+    "originalTitle": "Книга-мандрівка. Коріння Криму | КРИМСЬКІ ТАТАРИ",
+    "poster": "https://i.ytimg.com/vi/kUcy4FWPmi0/hqdefault.jpg",
+    "youtubeId": "kUcy4FWPmi0",
+    "year": 2020,
+    "country": "Україна",
+    "age": "6–9 років",
+    "ageMin": 8,
+    "family": true,
+    "format": "short",
+    "duration": "6 хв",
+    "categories": [
+      "Короткометражки",
+      "Розвиваючі",
+      "Українські"
+    ],
+    "themes": [
+      "kind",
+      "self"
+    ],
+    "description": "Хто такі кримські татари, звідки вони в Криму і що з ними сталося у ХХ столітті.",
+    "value": "Розповідає про депортацію чесно, але без жахів — мовою, зрозумілою дитині. Найкращий спосіб пояснити, чому кримські татари — корінний народ України.",
+    "question": "Що відчуває людина, яку виганяють із дому?",
+    "service": "ytua",
+    "watchLinks": [
+      {
+        "name": "YouTube",
+        "url": "https://www.youtube.com/watch?v=kUcy4FWPmi0"
+      }
+    ]
+  },
+  {
+    "id": "the-present",
+    "title": "Подарунок",
+    "originalTitle": "The Present",
+    "poster": "https://i.ytimg.com/vi/WjqiU5FgsYc/hqdefault.jpg",
+    "youtubeId": "WjqiU5FgsYc",
+    "year": 2014,
+    "country": "Німеччина",
+    "age": "3–6 років",
+    "ageMin": 6,
+    "family": true,
+    "format": "short",
+    "duration": "4 хв",
+    "categories": [
+      "Короткометражки",
+      "Про тварин"
+    ],
+    "themes": [
+      "kind",
+      "self",
+      "family"
+    ],
+    "description": "Мама дарує хлопцеві цуценя, а те виявляється трилапим. Чотири хвилини без жодного слова — і несподіваний фінал.",
+    "value": "Найсильніша коротка історія про прийняття: дитина сама здогадується, чому хлопець спершу відштовхнув цуценя. Слів немає, тому мовного барʼєру теж.",
+    "question": "Чому хлопчик спочатку не хотів цуценя?",
+    "service": "ytfree",
+    "watchLinks": [
+      {
+        "name": "YouTube",
+        "url": "https://www.youtube.com/watch?v=WjqiU5FgsYc"
+      }
+    ]
+  },
+  {
+    "id": "hair-love",
+    "title": "Любов до волосся",
+    "originalTitle": "Hair Love",
+    "poster": "https://i.ytimg.com/vi/kNw8V_Fkw28/hqdefault.jpg",
+    "youtubeId": "kNw8V_Fkw28",
+    "year": 2019,
+    "country": "США",
+    "age": "3–6 років",
+    "ageMin": 4,
+    "family": true,
+    "format": "short",
+    "duration": "7 хв",
+    "categories": [
+      "Короткометражки"
+    ],
+    "themes": [
+      "family",
+      "kind"
+    ],
+    "description": "Тато вперше в житті заплітає доньку — і це виявляється складніше за будь-яку роботу. Оскар за найкращу коротку анімацію.",
+    "value": "Тепла історія про тата, який не здається, і про те, що турбота — це вміння, якого вчаться. Наприкінці стає зрозуміло, чому мами немає поруч: варто бути готовим до питання.",
+    "question": "Чому для тата було так важливо зробити зачіску самому?",
+    "service": "ytfree",
+    "watchLinks": [
+      {
+        "name": "YouTube",
+        "url": "https://www.youtube.com/watch?v=kNw8V_Fkw28"
       }
     ]
   }

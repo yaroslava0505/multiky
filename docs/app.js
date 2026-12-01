@@ -11,6 +11,9 @@
   const order = (m) => FEATURED.includes(m.id) ? FEATURED.indexOf(m.id) : FEATURED.length;
   // версію ресурсів підставляє build.py — щоб браузер не показував стару картинку
   const V = window.ASSET_V ? `?v=${window.ASSET_V}` : "";
+  const isRemote = (src) => /^https?:/.test(src);
+  const hasArt = (m) => isRemote(m.poster) || HAS_POSTER.has(m.id);
+  const posterSrc = (m) => (isRemote(m.poster) ? m.poster : m.poster + V);
   const FAV_KEY = "multiky:favorites";
   // які картинки реально лежать у art/ — список підставляє build.py
   const HAS_POSTER = new Set(window.POSTERS || []);
@@ -158,8 +161,9 @@
   const posterHTML = (m, cls, priority = false) =>
     `<div class="poster ${cls}" style="--c:var(--t-${m.themes[0]})" ` +
     `data-letter="${esc(m.title.trim()[0])}">` +
-    (HAS_POSTER.has(m.id)
-      ? `<img src="${esc(m.poster)}${V}" alt="" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} onerror="posterFail(this)">`
+    (hasArt(m)
+      ? `<img src="${esc(posterSrc(m))}" alt="" ` +
+        `${priority ? 'fetchpriority="high"' : 'loading="lazy"'} onerror="posterFail(this)">`
       : "") +
     `</div>`;
 
@@ -167,7 +171,8 @@
     return (
       `<article class="card" style="--c:var(--t-${m.themes[0]})">` +
       posterHTML(m, "poster-card", index < 3) +
-      `<div class="poster-badges"><span>${m.ageMin}+</span><span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${esc(m.duration)}</span></div>` +
+      `<div class="poster-badges"><span>${m.ageMin}+</span>` +
+      (m.youtubeId ? `<span class="badge-play"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Дивитися тут</span>` : "") + `<span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${esc(m.duration)}</span></div>` +
       `<button type="button" class="fav" data-fav="${esc(m.id)}" ` +
       `aria-pressed="${favs.has(m.id)}" ` +
       `aria-label="${favs.has(m.id) ? "Прибрати з обраного" : "Зберегти в обране"}">` +
@@ -236,8 +241,18 @@
     const m = MOVIES.find((x) => x.id === id);
     if (!m) return;
     lastFocus = document.activeElement;
+    const player = m.youtubeId
+      ? `<div class="player" data-yt="${esc(m.youtubeId)}">` +
+        `<img src="${esc(posterSrc(m))}" alt="" loading="lazy">` +
+        `<button type="button" class="player-play" aria-label="Увімкнути відео: ${esc(m.title)}">` +
+        `<svg viewBox="0 0 68 48" width="68" height="48" aria-hidden="true">` +
+        `<path d="M66.5 7.7a8.6 8.6 0 0 0-6-6C55 .2 34 .2 34 .2s-21 0-26.5 1.5a8.6 8.6 0 0 0-6 6A90 90 0 0 0 0 24a90 90 0 0 0 1.5 16.3 8.6 8.6 0 0 0 6 6C13 48 34 48 34 48s21 0 26.5-1.7a8.6 8.6 0 0 0 6-6A90 90 0 0 0 68 24a90 90 0 0 0-1.5-16.3z" fill="#e8402a"/>` +
+        `<path d="M27 34V14l18 10z" fill="#fff"/></svg></button>` +
+        `<span class="player-note">Відео з YouTube · ${esc(m.duration)}</span></div>`
+      : posterHTML(m, "poster-modal");
+
     modalBody.innerHTML =
-      posterHTML(m, "poster-modal") +
+      player +
       `<div class="modal-main">` +
       `<p class="modal-eyebrow">${esc(m.age)} · ${esc(FMT[m.format])}</p>` +
       `<h2 id="modal-title">${esc(m.title)}</h2>` +
@@ -268,10 +283,26 @@
   };
 
   const closeModal = () => {
+    const frame = modalBody.querySelector(".player iframe");
+    if (frame) frame.remove();          // інакше звук грає й після закриття
     if (typeof modal.close === "function") modal.close();
     else modal.removeAttribute("open");
     if (lastFocus) lastFocus.focus();
   };
+
+  // плеєр вмикаємо лише після кліку — доти YouTube нічого не завантажує
+  modalBody.addEventListener("click", (ev) => {
+    const box = ev.target.closest(".player");
+    if (!box || box.querySelector("iframe")) return;
+    const frame = document.createElement("iframe");
+    frame.src = `https://www.youtube-nocookie.com/embed/${box.dataset.yt}` +
+      `?autoplay=1&rel=0&modestbranding=1&hl=uk`;
+    frame.title = "Відеоплеєр YouTube";
+    frame.allow = "accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen";
+    frame.allowFullscreen = true;
+    frame.loading = "lazy";
+    box.replaceChildren(frame);
+  });
 
   $("modal-close").addEventListener("click", closeModal);
   modal.addEventListener("click", (ev) => {

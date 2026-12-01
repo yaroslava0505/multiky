@@ -39,6 +39,15 @@ def load_data_js():
     return grab("CATALOG_META"), grab("MOVIES")
 
 
+def has_art(it):
+    """Картинка є, якщо вона лежить у src/art або це зовнішня адреса."""
+    return it["poster"].startswith("http") or it["slug"] in POSTERS
+
+
+def poster_src(it, prefix=""):
+    return it["poster"] if it["poster"].startswith("http") else f'{prefix}{it["poster"]}?v={ASSET_V}'
+
+
 def available_posters():
     art = os.path.join(ROOT, "src", "art")
     if not os.path.isdir(art):
@@ -71,7 +80,7 @@ ITEMS = [{
     "slug": m["id"], "t": m["title"], "o": m["originalTitle"], "y": m["year"],
     "co": m["country"], "f": "series" if m["format"] in ("short", "series") else "film",
     "d": m["duration"], "age": m["ageMin"], "th": m["themes"], "desc": m["description"],
-    "more": m["value"], "ask": m["question"], "sv": m["service"], "poster": m["poster"],
+    "more": m["value"], "ask": m["question"], "sv": m["service"], "poster": m["poster"], "yt": m.get("youtubeId"),
 } for m in MOVIES]
 TH = {t["k"]: t for t in THEMES}
 pages = []  # (шлях, пріоритет) для sitemap
@@ -200,8 +209,8 @@ def card(it, prefix, tag="h2"):
     orig = (f'<p class="orig">{e(it["o"])}</p>') if it["o"] != it["t"] else ""
     poster = (
         f'<a class="theme-poster" href="{prefix}mult/{e(it["slug"])}/" tabindex="-1" aria-hidden="true">'
-        f'<img src="{prefix}{e(it["poster"])}?v={ASSET_V}" alt="" loading="lazy"></a>'
-        if it["slug"] in POSTERS else ""
+        f'<img src="{e(poster_src(it, prefix))}" alt="" loading="lazy"></a>'
+        if has_art(it) else ""
     )
     return (f'<article class="item" style="--c:var(--t-{main})">'
             f'{poster}{meta_line(it)}'
@@ -308,8 +317,14 @@ def build_item(it):
                     f'<p class="desc">{e(o["desc"])}</p></article>' for o in others)
                 + '</div></section>')
     orig = f'<p class="orig">{e(it["o"])}</p>' if it["o"] != it["t"] else ""
-    poster_img = (f'<img src="../../{e(it["poster"])}?v={ASSET_V}" alt="" loading="lazy" '
-                  f'onerror="this.remove()">') if it["slug"] in POSTERS else ""
+    player = (
+        f'<div class="player-static"><iframe loading="lazy" '
+        f'src="https://www.youtube-nocookie.com/embed/{e(it["yt"])}?rel=0&amp;modestbranding=1&amp;hl=uk" '
+        f'title="Відеоплеєр YouTube" allowfullscreen '
+        f'allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen">'
+        f'</iframe></div>') if it.get("yt") else ""
+    poster_img = (f'<img src="{e(poster_src(it, "../../"))}" alt="" loading="lazy" '
+                  f'onerror="this.remove()">') if has_art(it) else ""
     body = f"""{head(title, desc, "../../", f'mult/{it["slug"]}/', extra=ld)}
 {bar("../../")}
 <div class="wrap">
@@ -320,6 +335,7 @@ def build_item(it):
 </header>
 <div class="detail">
   <div class="body">
+    {player}
     <p class="first">{e(it["desc"])}</p>
     <p>{e(it["more"])}</p>
     {tags_line(it, "../../")}
