@@ -84,6 +84,7 @@ ITEMS = [{
     "co": m["country"], "f": "series" if m["format"] in ("short", "series") else "film",
     "d": m["duration"], "age": m["ageMin"], "th": m["themes"], "desc": m["description"],
     "more": m["value"], "ask": m["question"], "story": m.get("story", ""), "sv": m["service"], "poster": m["poster"], "yt": m.get("youtubeId"), "links": m.get("watchLinks", []), "format": m["format"],
+    "ytlang": m.get("videoLang", "uk"),
 } for m in MOVIES]
 TH = {t["k"]: t for t in THEMES}
 pages = []  # (шлях, пріоритет) для sitemap
@@ -214,6 +215,14 @@ def where_line(it):
     sv = SERVICES[it["sv"]]
     return (f'<p class="where"><span>Де шукати</span><b>{e(sv["n"])}</b>'
             f'<i>{e(sv["note"])}</i></p>')
+
+
+def player_note(it):
+    """Підпис над плеєром: якою мовою звучить вбудоване відео."""
+    text = {"en": "Відео англійською — українська озвучка є на сервісах нижче",
+            "none": "Відео без слів",
+            "uk": "Відео українською"}.get(it["ytlang"], "")
+    return f'<p class="player-lang">{e(text)}</p>' if text else ""
 
 
 def also_poster(o):
@@ -377,7 +386,7 @@ def build_item(it):
                 + '</div></section>')
     orig = f'<p class="orig">{e(it["o"])}</p>' if it["o"] != it["t"] else ""
     player = (
-        f'<div class="player-static"><iframe loading="lazy" '
+        f'<div class="player-static">{player_note(it)}<iframe loading="lazy" '
         f'src="https://www.youtube-nocookie.com/embed/{e(it["yt"])}?rel=0&amp;modestbranding=1&amp;hl=uk&amp;cc_lang_pref=uk&amp;cc_load_policy=1" '
         f'title="Відеоплеєр YouTube" allowfullscreen '
         f'allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen">'

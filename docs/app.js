@@ -13,6 +13,9 @@
   const V = window.ASSET_V ? `?v=${window.ASSET_V}` : "";
   const isRemote = (src) => /^https?:/.test(src);
   const hasArt = (m) => isRemote(m.poster) || HAS_POSTER.has(m.id);
+  // мова звуку вбудованого відео: підпис поруч із кнопкою «Дивитися тут»
+  const LANG_TAG = { uk: "", en: " · англ.", none: " · без слів" };
+  const langTag = (m) => LANG_TAG[m.videoLang] ?? "";
   const posterSrc = (m) => (isRemote(m.poster) ? m.poster : m.poster + V);
   const FAV_KEY = "multiky:favorites";
   // які картинки реально лежать у art/ — список підставляє build.py
@@ -172,7 +175,7 @@
       `<article class="card" style="--c:var(--t-${m.themes[0]})">` +
       posterHTML(m, "poster-card", index < 3) +
       `<div class="poster-badges"><span>${m.ageMin}+</span>` +
-      (m.youtubeId ? `<span class="badge-play"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Дивитися тут</span>` : "") + `<span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${esc(m.duration)}</span></div>` +
+      (m.youtubeId ? `<span class="badge-play"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Дивитися тут${esc(langTag(m))}</span>` : "") + `<span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${esc(m.duration)}</span></div>` +
       `<button type="button" class="fav" data-fav="${esc(m.id)}" ` +
       `aria-pressed="${favs.has(m.id)}" ` +
       `aria-label="${favs.has(m.id) ? "Прибрати з обраного" : "Зберегти в обране"}">` +
@@ -248,7 +251,8 @@
         `<svg viewBox="0 0 68 48" width="68" height="48" aria-hidden="true">` +
         `<path d="M66.5 7.7a8.6 8.6 0 0 0-6-6C55 .2 34 .2 34 .2s-21 0-26.5 1.5a8.6 8.6 0 0 0-6 6A90 90 0 0 0 0 24a90 90 0 0 0 1.5 16.3 8.6 8.6 0 0 0 6 6C13 48 34 48 34 48s21 0 26.5-1.7a8.6 8.6 0 0 0 6-6A90 90 0 0 0 68 24a90 90 0 0 0-1.5-16.3z" fill="#e8402a"/>` +
         `<path d="M27 34V14l18 10z" fill="#fff"/></svg></button>` +
-        `<span class="player-note">Відео з YouTube · ${esc(m.videoLabel || m.duration)}</span></div>`
+        `<span class="player-note">Відео з YouTube · ${esc(m.videoLabel || m.duration)}` +
+        `${esc(langTag(m)).replace(" · ", " · мова: ")}</span></div>`
       : posterHTML(m, "poster-modal");
 
     modalBody.innerHTML =

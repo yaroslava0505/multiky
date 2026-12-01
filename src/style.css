@@ -637,6 +637,11 @@ footer.site p{margin:0;max-width:70ch}
 .player iframe ~ .player-note,.player iframe ~ .player-play{display:none}
 @media(max-width:640px){.modal-body .player{aspect-ratio:16/9}}
 
+.player-lang{
+  margin:0 0 7px;font-family:var(--mono);font-size:11.5px;letter-spacing:.03em;
+  color:var(--ink-faint)
+}
+
 /* плеєр на сторінці мультфільму */
 .player-static{
   margin:0 0 20px;max-width:62ch;aspect-ratio:16/9;overflow:hidden;
