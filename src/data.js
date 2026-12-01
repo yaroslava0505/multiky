@@ -15,6 +15,7 @@ const CATALOG_META = {
   "themes": [
     {
       "k": "friend",
+      "short": "Дружба",
       "slug": "druzhba",
       "label": "Дружба",
       "gen": "дружбу",
@@ -22,6 +23,7 @@ const CATALOG_META = {
     },
     {
       "k": "help",
+      "short": "Підтримка",
       "slug": "pidtrymka",
       "label": "Підтримка і допомога",
       "gen": "підтримку",
@@ -29,6 +31,7 @@ const CATALOG_META = {
     },
     {
       "k": "feel",
+      "short": "Емоції",
       "slug": "emotsii",
       "label": "Емоції та як їх назвати",
       "gen": "емоції",
@@ -36,6 +39,7 @@ const CATALOG_META = {
     },
     {
       "k": "kind",
+      "short": "Доброта",
       "slug": "dobrota",
       "label": "Доброта й турбота",
       "gen": "доброту",
@@ -43,6 +47,7 @@ const CATALOG_META = {
     },
     {
       "k": "brave",
+      "short": "Смілість",
       "slug": "smilist",
       "label": "Смілість і страхи",
       "gen": "смілість",
@@ -50,6 +55,7 @@ const CATALOG_META = {
     },
     {
       "k": "family",
+      "short": "Сім’я",
       "slug": "simya",
       "label": "Сімʼя і близькість",
       "gen": "сімʼю",
@@ -57,6 +63,7 @@ const CATALOG_META = {
     },
     {
       "k": "self",
+      "short": "Бути собою",
       "slug": "buty-soboyu",
       "label": "Бути собою",
       "gen": "право бути собою",
@@ -64,6 +71,7 @@ const CATALOG_META = {
     },
     {
       "k": "loss",
+      "short": "Втрата",
       "slug": "vtrata",
       "label": "Втрата і прощання",
       "gen": "втрату",

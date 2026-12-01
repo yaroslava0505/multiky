@@ -9,10 +9,8 @@
   const FMT = Object.fromEntries(META.formats.map((f) => [f.k, f.label]));
   const FEATURED = ["bluey", "pisnya-morya", "dumkamy-navyvorit"];
   const order = (m) => FEATURED.includes(m.id) ? FEATURED.indexOf(m.id) : FEATURED.length;
-  const THEME_NAMES = {
-    friend: "Дружба", help: "Підтримка", feel: "Емоції", kind: "Доброта",
-    brave: "Смілість", family: "Сім’я", self: "Бути собою", loss: "Втрата",
-  };
+  // версію ресурсів підставляє build.py — щоб браузер не показував стару картинку
+  const V = window.ASSET_V ? `?v=${window.ASSET_V}` : "";
   const FAV_KEY = "multiky:favorites";
   // які картинки реально лежать у art/ — список підставляє build.py
   const HAS_POSTER = new Set(window.POSTERS || []);
@@ -130,7 +128,7 @@
   const allThemes = $("all-themes");
   allThemes.addEventListener("click", () => { state.theme.clear(); render(); });
   META.themes.forEach((theme) => {
-    const label = THEME_NAMES[theme.k] || theme.label;
+    const label = theme.short || theme.label;
     const button = chip(label, state.theme, theme.k, $("f-theme"));
     button.classList.add("theme-btn", "theme-tile");
     button.style.setProperty("--c", `var(--t-${theme.k})`);
@@ -144,7 +142,7 @@
     button.replaceChildren(name, tick);
     if (HAS_POSTER.has(theme.k)) {
       const art = document.createElement("img");
-      art.src = `art/${theme.k}.webp?v=landscapes`;
+      art.src = `art/${theme.k}.webp${V}`;
       art.alt = "";
       art.width = 360;
       art.height = 152;
@@ -161,7 +159,7 @@
     `<div class="poster ${cls}" style="--c:var(--t-${m.themes[0]})" ` +
     `data-letter="${esc(m.title.trim()[0])}">` +
     (HAS_POSTER.has(m.id)
-      ? `<img src="${esc(m.poster)}" alt="" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} onerror="posterFail(this)">`
+      ? `<img src="${esc(m.poster)}${V}" alt="" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} onerror="posterFail(this)">`
       : "") +
     `</div>`;
 

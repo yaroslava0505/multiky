@@ -9,7 +9,7 @@
 Щоб додати мультфільм: допишіть обʼєкт у масив "items" у data.json і запустіть збірку.
 Адресу сайту задайте у SITE_URL — від неї залежать canonical і sitemap.xml.
 """
-import io, json, os, re, shutil, html
+import hashlib, io, json, os, re, shutil, html
 from datetime import date
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -46,6 +46,21 @@ def available_posters():
     return {os.path.splitext(f)[0] for f in os.listdir(art) if f.endswith(".webp")}
 
 
+def asset_version():
+    """Короткий хеш усіх ресурсів. Підставляється до адрес як ?v=…,
+    щоб після зміни стилів чи картинок браузер не показував стару версію."""
+    h = hashlib.sha1()
+    for name in ("style.css", "app.js", "data.js"):
+        h.update(open(os.path.join(ROOT, "src", name), "rb").read())
+    art = os.path.join(ROOT, "src", "art")
+    if os.path.isdir(art):
+        for f in sorted(os.listdir(art)):
+            h.update(f.encode("utf-8"))
+            h.update(open(os.path.join(art, f), "rb").read())
+    return h.hexdigest()[:8]
+
+
+ASSET_V = asset_version()
 POSTERS = available_posters()
 META, MOVIES = load_data_js()
 THEMES = META["themes"]
@@ -102,7 +117,7 @@ def head(title, desc, prefix, path, extra=""):
         '<link rel="preconnect" href="https://fonts.googleapis.com">',
         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
         f'<link rel="stylesheet" href="{FONTS}">',
-        f'<link rel="stylesheet" href="{prefix}style.css?v=landscape-themes">',
+        f'<link rel="stylesheet" href="{prefix}style.css?v={ASSET_V}">',
         '<link rel="icon" href="data:image/svg+xml,'
         '%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E'
         '%3Ctext y=%2226%22 font-size=%2228%22%3E%F0%9F%8E%AC%3C/text%3E%3C/svg%3E">',
@@ -185,7 +200,7 @@ def card(it, prefix, tag="h2"):
     orig = (f'<p class="orig">{e(it["o"])}</p>') if it["o"] != it["t"] else ""
     poster = (
         f'<a class="theme-poster" href="{prefix}mult/{e(it["slug"])}/" tabindex="-1" aria-hidden="true">'
-        f'<img src="{prefix}{e(it["poster"])}" alt="" loading="lazy"></a>'
+        f'<img src="{prefix}{e(it["poster"])}?v={ASSET_V}" alt="" loading="lazy"></a>'
         if it["slug"] in POSTERS else ""
     )
     return (f'<article class="item" style="--c:var(--t-{main})">'
@@ -210,12 +225,16 @@ def write(path, content):
 def build_home():
     shell = io.open(os.path.join(ROOT, "src", "index.html"), encoding="utf-8").read()
     shell = shell.replace("__BAR__", bar("", "home")).replace("__FOOTER__", site_footer(""))
+    for name in ("data.js", "app.js"):
+        shell = shell.replace(f'src="{name}"', f'src="{name}?v={ASSET_V}"')
     body = head(
-        "Мультфільми за темами — каталог для батьків",
-        "42 мультфільми й серіали з пошуком і фільтрами за віком, темою та форматом: "
-        "чим корисний кожен, де легально дивитися в Україні та що спитати після перегляду.",
+        "Мультфільми за темами — що подивитися ввечері",
+        "42 мультфільми й серіали для дітей: обирайте за темою, віком і форматом. "
+        "Для кожного — чим корисний, де легально дивитися в Україні та що спитати "
+        "в дитини після перегляду.",
         "", "",
-        extra='<script>window.POSTERS=%s</script>' % json.dumps(sorted(POSTERS))) + "\n" + shell + "\n</body>\n</html>\n"
+        extra='<script>window.POSTERS=%s;window.ASSET_V=%s</script>'
+             % (json.dumps(sorted(POSTERS)), json.dumps(ASSET_V))) + "\n" + shell + "\n</body>\n</html>\n"
     write("index.html", body)
     pages.append(("", "1.0"))
 
@@ -289,7 +308,7 @@ def build_item(it):
                     f'<p class="desc">{e(o["desc"])}</p></article>' for o in others)
                 + '</div></section>')
     orig = f'<p class="orig">{e(it["o"])}</p>' if it["o"] != it["t"] else ""
-    poster_img = (f'<img src="../../{e(it["poster"])}" alt="" loading="lazy" '
+    poster_img = (f'<img src="../../{e(it["poster"])}?v={ASSET_V}" alt="" loading="lazy" '
                   f'onerror="this.remove()">') if it["slug"] in POSTERS else ""
     body = f"""{head(title, desc, "../../", f'mult/{it["slug"]}/', extra=ld)}
 {bar("../../")}
