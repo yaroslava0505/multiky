@@ -296,8 +296,10 @@
     const box = ev.target.closest(".player");
     if (!box || box.querySelector("iframe")) return;
     const frame = document.createElement("iframe");
+    // hl — мова інтерфейсу плеєра, cc_lang_pref — мова субтитрів.
+    // Звукову доріжку параметрами задати не можна: її обирає сам глядач.
     frame.src = `https://www.youtube-nocookie.com/embed/${box.dataset.yt}` +
-      `?autoplay=1&rel=0&modestbranding=1&hl=uk`;
+      `?autoplay=1&rel=0&modestbranding=1&hl=uk&cc_lang_pref=uk&cc_load_policy=1`;
     frame.title = "Відеоплеєр YouTube";
     frame.allow = "accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen";
     frame.allowFullscreen = true;

@@ -378,7 +378,7 @@ def build_item(it):
     orig = f'<p class="orig">{e(it["o"])}</p>' if it["o"] != it["t"] else ""
     player = (
         f'<div class="player-static"><iframe loading="lazy" '
-        f'src="https://www.youtube-nocookie.com/embed/{e(it["yt"])}?rel=0&amp;modestbranding=1&amp;hl=uk" '
+        f'src="https://www.youtube-nocookie.com/embed/{e(it["yt"])}?rel=0&amp;modestbranding=1&amp;hl=uk&amp;cc_lang_pref=uk&amp;cc_load_policy=1" '
         f'title="Відеоплеєр YouTube" allowfullscreen '
         f'allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen">'
         f'</iframe></div>') if it.get("yt") else ""
