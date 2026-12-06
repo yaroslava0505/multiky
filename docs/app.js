@@ -30,6 +30,7 @@
     fmt: new Set(),
     theme: new Set(),
     service: new Set(),
+    onlyUa: false,
   };
 
   /* ---------- обране ---------- */
@@ -63,7 +64,8 @@
     return many;
   };
   const anyFilter = () =>
-    state.q || state.age.size || state.cat.size || state.fmt.size || state.theme.size || state.service.size;
+    state.q || state.age.size || state.cat.size || state.fmt.size ||
+    state.theme.size || state.service.size || state.onlyUa;
 
   /* ---------- фільтрація ---------- */
   const matchAge = (m) =>
@@ -82,6 +84,7 @@
     MOVIES.filter((m) => {
       if (state.tab === "fav" && !favs.has(m.id)) return false;
       if (!matchAge(m)) return false;
+      if (state.onlyUa && m.uaAudio !== "yes") return false;
       if (state.service.size && !state.service.has(META.services[m.service].g)) return false;
       // у межах однієї групи — АБО, між групами — І
       if (state.cat.size && !m.categories.some((c) => state.cat.has(c))) return false;
@@ -131,6 +134,12 @@
     ["fmt", state.fmt], ["service", state.service],
   ];
 
+  const onlyUa = $("only-ua");
+  onlyUa.addEventListener("click", () => {
+    state.onlyUa = !state.onlyUa;
+    render();
+  });
+
   const allThemes = $("all-themes");
   allThemes.addEventListener("click", () => { state.theme.clear(); render(); });
   META.themes.forEach((theme) => {
@@ -175,7 +184,8 @@
       `<article class="card" style="--c:var(--t-${m.themes[0]})">` +
       posterHTML(m, "poster-card", index < 3) +
       `<div class="poster-badges"><span>${m.ageMin}+</span>` +
-      (m.youtubeId ? `<span class="badge-play"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Дивитися тут${esc(langTag(m))}</span>` : "") + `<span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${esc(m.duration)}</span></div>` +
+      // при фільтрі «тільки українською» не пропонуємо дивитися тут англійською
+      (m.youtubeId && !(state.onlyUa && m.videoLang !== "uk") ? `<span class="badge-play"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Дивитися тут${esc(langTag(m))}</span>` : "") + `<span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${esc(m.duration)}</span></div>` +
       `<button type="button" class="fav" data-fav="${esc(m.id)}" ` +
       `aria-pressed="${favs.has(m.id)}" ` +
       `aria-label="${favs.has(m.id) ? "Прибрати з обраного" : "Зберегти в обране"}">` +
@@ -215,6 +225,8 @@
     if (state.q) chips.push({ label: `Пошук: «${state.q}»`, clear: () => {
       state.q = ""; $("q").value = "";
     }});
+    if (state.onlyUa) chips.push({ label: "Тільки українською",
+      clear: () => { state.onlyUa = false; } });
     GROUPS.forEach(([, set]) => {
       set.forEach((value) => {
         const entry = filterButtons.find((x) => x.set === set && x.value === value);
@@ -357,6 +369,7 @@
   const resetAll = () => {
     state.q = "";
     [state.age, state.cat, state.fmt, state.theme, state.service].forEach((s) => s.clear());
+    state.onlyUa = false;
     $("q").value = "";
     render();
   };
@@ -381,6 +394,7 @@
 
     $("reset").hidden = !anyFilter();
     allThemes.setAttribute("aria-pressed", !state.theme.size);
+    onlyUa.setAttribute("aria-pressed", state.onlyUa);
     filterButtons.forEach(({ button, set, value }) =>
       button.setAttribute("aria-pressed", set.has(value)));
     quickFilters.forEach(({ id, set, empty }) => {
