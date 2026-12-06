@@ -41,7 +41,7 @@ python3 build.py
 у розмітці — перестануть працювати фільтри й модалка:
 
 - класи: `.card`, `.card-open`, `.chip`, `.theme-btn`, `.fav`, `.tabs button`,
-  `.poster`, `.pill`
+  `.poster`, `.pill`, `.badge-play`, `.badge-where`
 - id: `#grid`, `#q`, `#count`, `#reset`, `#reset-empty`, `#empty`, `#selection`,
   `#f-age`, `#f-cat`, `#f-fmt`, `#f-theme`, `#random`, `#modal`, `#modal-body`,
   `#modal-close`, `#fav-count`

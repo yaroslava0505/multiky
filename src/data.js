@@ -82,52 +82,62 @@ const CATALOG_META = {
     "swd": {
       "n": "sweet.tv або Megogo",
       "note": "ліцензія Disney · український дубляж",
-      "g": "ua"
+      "g": "ua",
+      "short": "sweet.tv"
     },
     "swdw": {
       "n": "sweet.tv або Megogo",
       "note": "DreamWorks · український дубляж",
-      "g": "ua"
+      "g": "ua",
+      "short": "sweet.tv"
     },
     "uafilm": {
       "n": "Megogo, sweet.tv",
       "note": "українське виробництво",
-      "g": "ua"
+      "g": "ua",
+      "short": "Megogo"
     },
     "nfx": {
       "n": "Netflix",
       "note": "працює в Україні, український інтерфейс",
-      "g": "nf"
+      "g": "nf",
+      "short": "Netflix"
     },
     "nfg": {
       "n": "Netflix",
       "note": "бібліотека Ghibli · українського дубляжу може не бути",
-      "g": "nf"
+      "g": "nf",
+      "short": "Netflix"
     },
     "atv": {
       "n": "Apple TV",
       "note": "входить у платний iCloud+, від $0.99 на місяць",
-      "g": "atv"
+      "g": "atv",
+      "short": "Apple TV"
     },
     "yt": {
       "n": "YouTube, канал PBS Kids",
       "note": "безкоштовно, англійською",
-      "g": "free"
+      "g": "free",
+      "short": "YouTube"
     },
     "rent": {
       "n": "Прокат: Megogo, Apple TV",
       "note": "часто лише з субтитрами",
-      "g": "rent"
+      "g": "rent",
+      "short": "Прокат"
     },
     "ytua": {
       "n": "YouTube",
       "note": "безкоштовно, українською",
-      "g": "free"
+      "g": "free",
+      "short": "YouTube"
     },
     "ytfree": {
       "n": "YouTube",
       "note": "безкоштовно, англійською з субтитрами",
-      "g": "free"
+      "g": "free",
+      "short": "YouTube"
     }
   },
   "categories": [

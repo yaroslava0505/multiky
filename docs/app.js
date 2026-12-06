@@ -83,6 +83,10 @@
   const filtered = () =>
     MOVIES.filter((m) => {
       if (state.tab === "fav" && !favs.has(m.id)) return false;
+      if (state.tab === "play") {
+        if (!m.youtubeId) return false;
+        if (state.onlyUa && m.videoLang !== "uk") return false;
+      }
       if (!matchAge(m)) return false;
       if (state.onlyUa && m.uaAudio !== "yes") return false;
       if (state.service.size && !state.service.has(META.services[m.service].g)) return false;
@@ -185,6 +189,9 @@
       posterHTML(m, "poster-card", index < 3) +
       `<div class="poster-badges"><span>${m.ageMin}+</span>` +
       // при фільтрі «тільки українською» не пропонуємо дивитися тут англійською
+      (!m.youtubeId || (state.onlyUa && m.videoLang !== "uk")
+        ? `<span class="badge-where">${esc(META.services[m.service].short || META.services[m.service].n)}</span>`
+        : "") +
       (m.youtubeId && !(state.onlyUa && m.videoLang !== "uk") ? `<span class="badge-play"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Дивитися тут${esc(langTag(m))}</span>` : "") + `<span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${esc(m.duration)}</span></div>` +
       `<button type="button" class="fav" data-fav="${esc(m.id)}" ` +
       `aria-pressed="${favs.has(m.id)}" ` +
@@ -408,6 +415,8 @@
     $("empty").hidden = n > 0 || (state.tab === "fav" && !anyFilter());
     $("grid").innerHTML = list.map(cardHTML).join("");
     $("fav-count").textContent = favs.size;
+    $("play-count").textContent = MOVIES.filter(
+      (x) => x.youtubeId && !(state.onlyUa && x.videoLang !== "uk")).length;
   }
 
   /* заглушка для картинки, якої ще немає */
