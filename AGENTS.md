@@ -68,6 +68,16 @@ python3 build.py
 `description`, `value`, `question`, `service`, `watchLinks`.
 `build.py` читає цей файл як єдине джерело — окремого `data.json` більше немає.
 
+## Власний домен і аналітика
+
+У `build.py` зверху є дві змінні:
+
+- `DOMAIN` — впишіть свій домен (наприклад `multyky.com.ua`). Тоді `SITE_URL`,
+  canonical, `sitemap.xml`, og:image і файл `docs/CNAME` оновляться самі.
+  Порожнє значення означає адресу на github.io.
+- `ANALYTICS` — код сайту з goatcounter.com. Лічильник без куків,
+  банер згоди не потрібен. Порожнє значення — лічильника немає.
+
 ## Публікація
 
 ```

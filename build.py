@@ -15,7 +15,14 @@ from datetime import date
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "docs")
-SITE_URL = "https://yaroslava0505.github.io/multiky"  # без / в кінці
+# Власний домен. Після купівлі впишіть його сюди — наприклад "multyky.com.ua" —
+# і запустіть збірку: адреса, canonical, sitemap і файл CNAME оновляться самі.
+DOMAIN = ""
+SITE_URL = f"https://{DOMAIN}" if DOMAIN else "https://yaroslava0505.github.io/multiky"
+
+# Аналітика без куків і без банера згоди. Впишіть код сайту з goatcounter.com
+# (наприклад "multyky") — лічильник зʼявиться на всіх сторінках.
+ANALYTICS = ""
 SITE_NAME = "Мультфільми за темами"
 FONTS = ("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;"
          "12..96,700;12..96,800&family=Spectral:ital,wght@0,400;0,600;1,400&"
@@ -136,6 +143,8 @@ def head(title, desc, prefix, path, extra="", image=None, image_alt=None):
         tags += [f'<link rel="canonical" href="{e(canon)}">',
                  f'<meta property="og:url" content="{e(canon)}">']
     tags += [
+        (f'<script data-goatcounter="https://{ANALYTICS}.goatcounter.com/count" '
+         f'async src="//gc.zgo.at/count.js"></script>' if ANALYTICS else ''),
         '<link rel="preconnect" href="https://fonts.googleapis.com">',
         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
         f'<link rel="stylesheet" href="{FONTS}">',
@@ -582,6 +591,9 @@ def main():
     if os.path.isdir(art):
         shutil.copytree(art, os.path.join(OUT, "art"))
     open(os.path.join(OUT, ".nojekyll"), "w").close()
+    if DOMAIN:
+        with open(os.path.join(OUT, "CNAME"), "w", encoding="utf-8") as f:
+            f.write(DOMAIN + "\n")
     build_home()
     for t in THEMES:
         build_theme(t)
@@ -590,6 +602,7 @@ def main():
     build_about()
     build_404()
     build_sitemap()
+    print(f"  адреса: {SITE_URL}" + ("" if DOMAIN else "  (власний домен не задано)"))
     print(f"  готово: {len(THEMES)} сторінок тем, {len(ITEMS)} сторінок мультфільмів, "
           f"головна, «про каталог», 404 → docs/")
 
