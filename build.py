@@ -17,7 +17,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "docs")
 # Власний домен. Після купівлі впишіть його сюди — наприклад "multyky.com.ua" —
 # і запустіть збірку: адреса, canonical, sitemap і файл CNAME оновляться самі.
-DOMAIN = ""
+DOMAIN = "multyky.com.ua"
 SITE_URL = f"https://{DOMAIN}" if DOMAIN else "https://yaroslava0505.github.io/multiky"
 
 # Аналітика без куків і без банера згоди. Впишіть код сайту з goatcounter.com
