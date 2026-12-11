@@ -141,7 +141,7 @@
 
   // порядок, у якому показуємо обрані фільтри під панеллю
   const GROUPS = [
-    ["theme", state.theme], ["age", state.age], ["cat", state.cat],
+    ["age", state.age], ["cat", state.cat],
     ["fmt", state.fmt], ["service", state.service],
   ];
 
@@ -158,21 +158,22 @@
     render();
   });
 
-  const allThemes = $("all-themes");
-  allThemes.addEventListener("click", () => { state.theme.clear(); render(); });
   META.themes.forEach((theme) => {
     const label = theme.short || theme.label;
-    const button = chip(label, state.theme, theme.k, $("f-theme"));
-    button.classList.add("theme-btn", "theme-tile");
-    button.style.setProperty("--c", `var(--t-${theme.k})`);
+    const n = MOVIES.filter((m) => m.themes.includes(theme.k)).length;
+    const tile = document.createElement("a");
+    tile.className = "theme-btn theme-tile";
+    tile.href = `temy/${theme.slug}/`;
+    tile.style.setProperty("--c", `var(--t-${theme.k})`);
+
     const name = document.createElement("span");
     name.className = "theme-tile-name";
     name.textContent = label;
-    const tick = document.createElement("span");
-    tick.className = "theme-tile-tick";
-    tick.textContent = "✓";
-    tick.setAttribute("aria-hidden", "true");
-    button.replaceChildren(name, tick);
+    const count = document.createElement("span");
+    count.className = "theme-tile-count";
+    count.textContent = n;
+    tile.append(name, count);
+
     if (HAS_POSTER.has(theme.k)) {
       const art = document.createElement("img");
       art.src = `art/${theme.k}.webp${V}`;
@@ -183,8 +184,9 @@
       frame.className = "theme-tile-art";
       frame.setAttribute("aria-hidden", "true");
       frame.append(art);
-      button.prepend(frame);
+      tile.prepend(frame);
     }
+    $("f-theme").append(tile);
   });
 
   /* ---------- картка ---------- */
@@ -418,7 +420,6 @@
         : `Знайдено: ${n} ${plural(n, "мультфільм", "мультфільми", "мультфільмів")}`;
 
     $("reset").hidden = !anyFilter();
-    allThemes.setAttribute("aria-pressed", !state.theme.size);
     onlyUa.setAttribute("aria-pressed", state.onlyUa);
     onlyEn.setAttribute("aria-pressed", state.onlyEn);
     filterButtons.forEach(({ button, set, value }) =>

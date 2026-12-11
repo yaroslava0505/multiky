@@ -324,7 +324,7 @@ def build_theme(t):
 <div class="wrap">
 <header class="page-head">
   <p class="eyebrow"><a href="../../">Усі мультики</a> · тема</p>
-  <h1>Мультфільми про <em>{e(t["gen"])}</em></h1>
+  <h1>Мультики про <em>{e(t["gen"])}</em></h1>
   <p class="lede">{e(t["intro"])}</p>
 </header>
 <div class="shell">
