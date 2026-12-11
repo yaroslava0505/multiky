@@ -101,13 +101,16 @@ def e(s):
     return html.escape(str(s), quote=True)
 
 
-def plural(n):
+def plural(n, forms=("назва", "назви", "назв")):
     a, b = n % 10, n % 100
     if a == 1 and b != 11:
-        return "назва"
+        return forms[0]
     if 2 <= a <= 4 and not (12 <= b <= 14):
-        return "назви"
-    return "назв"
+        return forms[1]
+    return forms[2]
+
+
+MULTYK = ("мультик", "мультики", "мультиків")
 
 
 def theme_count(k):
@@ -275,10 +278,10 @@ def build_home():
     for name in ("data.js", "app.js"):
         shell = shell.replace(f'src="{name}"', f'src="{name}?v={ASSET_V}"')
     body = head(
-        "Мультфільми за темами — що подивитися ввечері",
-        f"{len(ITEMS)} мультфільмів і серіалів для дітей: обирайте за темою, віком і форматом. "
-        "Для кожного — чим корисний, де легально дивитися в Україні та що спитати "
-        "в дитини після перегляду.",
+        "Мультики українською для дітей — що подивитися з дитиною",
+        f"{len(ITEMS)} мультиків українською за віком від 2 до 9 років і за темами: "
+        "про дружбу, емоції, сімʼю. Повчальні та розвиваючі, частину можна "
+        "дивитися безкоштовно.",
         "", "",
         extra='<script>window.POSTERS=%s;window.ASSET_V=%s</script>'
              % (json.dumps(sorted(POSTERS)), json.dumps(ASSET_V))) + "\n" + shell + "\n</body>\n</html>\n"
@@ -290,9 +293,12 @@ def build_home():
 def build_theme(t):
     sel = sorted([i for i in ITEMS if t["k"] in i["th"]], key=lambda x: (x["age"], x["t"]))
     n = len(sel)
-    title = f'Мультфільми про {t["gen"]} — {n} {plural(n)} з віком і де дивитися'
-    desc = f'{n} мультфільмів і серіалів про {t["gen"]}: вік, тривалість, сервіс для України ' \
-           f'і питання для розмови після перегляду.'
+    long_title = f'Мультики про {t["gen"]} українською — {n} {plural(n, MULTYK)} для дітей'
+    title = long_title if len(long_title) <= 60 else \
+        f'Мультики про {t["gen"]} — {n} {plural(n, MULTYK)} українською'
+    desc = f'{n} {plural(n, MULTYK)} про {t["gen"]} українською: для дітей від ' \
+           f'{min(i["age"] for i in sel)} років, з тривалістю, сервісом для України ' \
+           f'і питанням для розмови після перегляду.'
     body = f"""{head(title, desc, "../../", f'temy/{t["slug"]}/')}
 {bar("../../")}
 <div class="wrap">
@@ -331,8 +337,20 @@ def build_item(it):
     kind = {"series": "Серіал", "short": "Короткі серії", "full": "Мультфільм"}.get(
         it["format"], "Мультфільм"
     )
-    title = f'{it["t"]} ({it["y"]}) — від {it["age"]} років, про що і де дивитися'
-    intro = f'{it["t"]} ({it["y"]}), {it["age"]}+, {it["d"]}. '
+    kind_word = "мультсеріал" if it["f"] == "series" else "мультик"
+    # у пошуку видно близько 60 символів — для довгих назв беремо коротший варіант
+    if it.get("yt") and it["ytlang"] == "uk":
+        variants = [f'{it["t"]} ({it["y"]}) — дивитися українською, {it["age"]}+',
+                    f'{it["t"]} — дивитися українською, {it["age"]}+',
+                    f'{it["t"]} — українською, {it["age"]}+',
+                    f'{it["t"]} — {it["age"]}+']
+    else:
+        variants = [f'{it["t"]} ({it["y"]}) — {kind_word} від {it["age"]} років, де дивитися',
+                    f'{it["t"]} — {kind_word} від {it["age"]} років, де дивитися',
+                    f'{it["t"]} — {kind_word} {it["age"]}+, де дивитися',
+                    f'{it["t"]} — {it["age"]}+, де дивитися']
+    title = next((v for v in variants if len(v) <= 60), variants[-1])
+    intro = f'{kind_word.capitalize()} українською, {it["age"]}+, {it["d"]}. '
     summary = " ".join(it["desc"].split())
     if len(intro + summary) > 158:
         summary = summary[:157 - len(intro)].rsplit(" ", 1)[0].rstrip(".,;:") + "…"
@@ -482,9 +500,9 @@ def build_about():
         + ", ".join(e(x["t"]) for x in sorted(v, key=lambda x: x["t"])[:6])
         + ("…" if len(v) > 6 else "") + "</li>"
         for g, v in sorted(rows.items(), key=lambda kv: -len(kv[1])))
-    body = f"""{head("Про каталог — як він складений і де дивитися в Україні",
-        "Як відібрані мультфільми, що означає вік у каталозі та на яких сервісах це легально "
-        "доступно в Україні: sweet.tv, Megogo, Netflix, Apple TV.", "../", "pro/")}
+    body = f"""{head("Як обрати мультик дитині — про каталог",
+        "Як обрати мультик за віком дитини, що означають вікові позначки й де мультики "
+        "українською легально доступні: sweet.tv, Megogo, Netflix, Apple TV, YouTube.", "../", "pro/")}
 {bar("../", "pro")}
 <div class="wrap">
 <header class="page-head">
