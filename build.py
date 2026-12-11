@@ -531,7 +531,7 @@ def build_item(it):
                  '<figcaption>%s</figcaption></figure>' % ("".join(imgs), dots, caption))
     stills = ""
     watch_links = "".join(
-        f'<a class="btn-ghost" href="{e(link["url"])}">{e(link["name"])}</a>'
+        f'<a class="btn-watch" href="{e(link["url"])}">{e(link["name"])}</a>'
         for link in it["links"]
     )
     body = f"""{head(title, desc, "../../", path, extra=ld, image=share, image_alt=image_alt)}

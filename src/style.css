@@ -714,7 +714,25 @@ footer.site p{margin:0;max-width:70ch}
   background:color-mix(in srgb,var(--c) 8%,var(--surface))
 }
 .film-question p{margin:0;font:700 clamp(17px,1.9vw,23px)/1.35 var(--display)}
-.film-watch-links{display:flex;flex-wrap:wrap;gap:8px}
+.film-watch{
+  border-color:color-mix(in srgb,var(--accent) 55%,var(--line));
+  box-shadow:0 3px 0 color-mix(in srgb,var(--accent) 45%,transparent)
+}
+.film-watch-links{display:grid;gap:9px;margin-top:14px}
+.film-watch-links a{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px 16px;border-radius:13px;text-decoration:none;
+  border:2px solid var(--accent);background:var(--surface);color:var(--ink);
+  font:800 clamp(15px,1.5vw,18px)/1.1 var(--display);
+  transition:transform .14s ease, box-shadow .14s ease
+}
+.film-watch-links a::after{content:"→";font-size:1.15em;opacity:.65}
+.film-watch-links a:first-child{background:var(--accent);color:var(--accent-ink)}
+.film-watch-links a:first-child::after{opacity:1}
+@media(hover:hover){
+  .film-watch-links a:hover{transform:translateY(-2px);box-shadow:0 4px 10px #36190f26}
+}
+@media (prefers-reduced-motion:reduce){.film-watch-links a{transition:none}}
 .film-wide{display:grid;gap:clamp(16px,2.4vw,30px);margin-top:clamp(16px,2.4vw,30px)}
 .film-wide .player-static{width:100%;max-width:none;margin:0;border-radius:20px}
 .film-wide .film-description{max-width:min(100%,980px);margin-inline:auto;width:100%}
