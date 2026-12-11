@@ -343,62 +343,6 @@
       "https://i.ytimg.com/vi/pzOm7cf046E/hq3.jpg"
     ]
   },
-  "km-kharkiv": {
-    "source": "https://www.youtube.com/watch?v=F0v0B0ICjLE",
-    "images": [
-      "https://i.ytimg.com/vi/F0v0B0ICjLE/hq1.jpg",
-      "https://i.ytimg.com/vi/F0v0B0ICjLE/hq2.jpg",
-      "https://i.ytimg.com/vi/F0v0B0ICjLE/hq3.jpg"
-    ]
-  },
-  "km-chernihiv": {
-    "source": "https://www.youtube.com/watch?v=9qgTYDZ5nG0",
-    "images": [
-      "https://i.ytimg.com/vi/9qgTYDZ5nG0/hq1.jpg",
-      "https://i.ytimg.com/vi/9qgTYDZ5nG0/hq2.jpg",
-      "https://i.ytimg.com/vi/9qgTYDZ5nG0/hq3.jpg"
-    ]
-  },
-  "km-mykolaiv": {
-    "source": "https://www.youtube.com/watch?v=0e-_p6zIurs",
-    "images": [
-      "https://i.ytimg.com/vi/0e-_p6zIurs/hq1.jpg",
-      "https://i.ytimg.com/vi/0e-_p6zIurs/hq2.jpg",
-      "https://i.ytimg.com/vi/0e-_p6zIurs/hq3.jpg"
-    ]
-  },
-  "km-sumy": {
-    "source": "https://www.youtube.com/watch?v=QyuMLNWfotE",
-    "images": [
-      "https://i.ytimg.com/vi/QyuMLNWfotE/hq1.jpg",
-      "https://i.ytimg.com/vi/QyuMLNWfotE/hq2.jpg",
-      "https://i.ytimg.com/vi/QyuMLNWfotE/hq3.jpg"
-    ]
-  },
-  "km-zaporizhzhia": {
-    "source": "https://www.youtube.com/watch?v=SKp7nweiBLI",
-    "images": [
-      "https://i.ytimg.com/vi/SKp7nweiBLI/hq1.jpg",
-      "https://i.ytimg.com/vi/SKp7nweiBLI/hq2.jpg",
-      "https://i.ytimg.com/vi/SKp7nweiBLI/hq3.jpg"
-    ]
-  },
-  "km-kyivska-rus": {
-    "source": "https://www.youtube.com/watch?v=yrIqBmn5Fbw",
-    "images": [
-      "https://i.ytimg.com/vi/yrIqBmn5Fbw/hq1.jpg",
-      "https://i.ytimg.com/vi/yrIqBmn5Fbw/hq2.jpg",
-      "https://i.ytimg.com/vi/yrIqBmn5Fbw/hq3.jpg"
-    ]
-  },
-  "km-krymski-tatary": {
-    "source": "https://www.youtube.com/watch?v=kUcy4FWPmi0",
-    "images": [
-      "https://i.ytimg.com/vi/kUcy4FWPmi0/hq1.jpg",
-      "https://i.ytimg.com/vi/kUcy4FWPmi0/hq2.jpg",
-      "https://i.ytimg.com/vi/kUcy4FWPmi0/hq3.jpg"
-    ]
-  },
   "the-present": {
     "source": "https://www.youtube.com/watch?v=WjqiU5FgsYc",
     "images": [
@@ -413,22 +357,6 @@
       "https://i.ytimg.com/vi/kNw8V_Fkw28/hq1.jpg",
       "https://i.ytimg.com/vi/kNw8V_Fkw28/hq2.jpg",
       "https://i.ytimg.com/vi/kNw8V_Fkw28/hq3.jpg"
-    ]
-  },
-  "km-mista": {
-    "source": "https://www.youtube.com/watch?v=_3JuIFWaSBQ",
-    "images": [
-      "https://i.ytimg.com/vi/_3JuIFWaSBQ/hq1.jpg",
-      "https://i.ytimg.com/vi/_3JuIFWaSBQ/hq2.jpg",
-      "https://i.ytimg.com/vi/_3JuIFWaSBQ/hq3.jpg"
-    ]
-  },
-  "km-krym": {
-    "source": "https://www.youtube.com/watch?v=hS6DX6-uuvg",
-    "images": [
-      "https://i.ytimg.com/vi/hS6DX6-uuvg/hq1.jpg",
-      "https://i.ytimg.com/vi/hS6DX6-uuvg/hq2.jpg",
-      "https://i.ytimg.com/vi/hS6DX6-uuvg/hq3.jpg"
     ]
   },
   "tachky": {

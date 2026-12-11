@@ -185,10 +185,12 @@ def bar(prefix, current=""):
         '<svg viewBox="0 0 40 40" aria-hidden="true" fill="currentColor">'
         '<path d="M4 15 34 5l-2-5L2 10zM3 17h34v18a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z"/>'
         '<path d="m16 22 10 6-10 6z" fill="#fff8ee"/>'
-        '</svg>' if current == "home" else ""
+        '</svg>'
     )
-    brand = (f'{icon}<span>Мультики<br><span class="brand-accent">українською</span></span>'
-             if icon else 'Мультики <span class="brand-accent">українською</span>')
+    name = ('<span>Мультики<br><span class="brand-accent">українською</span></span>'
+            if current == "home"
+            else '<span>Мультики <span class="brand-accent">українською</span></span>')
+    brand = icon + name
     return (f'<div class="bar"><div class="wrap">'
             f'<a class="brand" href="{e(home)}">{brand}</a>'
             f'<nav>{links}</nav></div></div>')
@@ -533,7 +535,12 @@ def build_item(it):
                 '<button type="button" aria-label="Кадр %d"%s></button>'
                 % (n + 1, ' aria-current="true"' if n == 0 else "")
                 for n in range(len(shots))) + "</div>"
-        caption = "Кадр" if frames else "Ілюстрація"
+        if frames:
+            caption = "Кадр"
+        elif it["poster"].startswith("http"):
+            caption = "Обкладинка відео"
+        else:
+            caption = "Ілюстрація"
         if frames:
             caption += ' · <a href="%s">%s</a>' % (e(source), e(source_name))
         if len(shots) > 1:

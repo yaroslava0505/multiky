@@ -23,29 +23,46 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* ---------- site bar ---------- */
-.bar{border-bottom:1px solid var(--line);background:var(--ground)}
-.bar .wrap{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
-.brand{
-  font-family:var(--display);font-weight:800;font-size:16px;letter-spacing:-.01em;
-  text-decoration:none
+.bar{
+  position:sticky;top:0;z-index:20;
+  border-bottom:1px solid var(--line);
+  background:color-mix(in srgb,var(--ground) 92%,transparent);
+  backdrop-filter:saturate(1.1) blur(8px)
 }
+.cinema-home .bar{position:static;backdrop-filter:none;background:var(--ground)}
+.bar .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:11px 24px}
+.brand{
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:-.015em;
+  line-height:1.05;text-decoration:none
+}
+.brand svg{flex:none;width:30px;height:30px;color:var(--accent-text)}
 .brand span{color:inherit}
 .brand .brand-accent{color:var(--accent-text)}
-.bar nav{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap}
+.bar nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
 .bar nav a{
+  padding:6px 12px;border-radius:999px;
   font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;
-  color:var(--ink-faint);text-decoration:none
+  color:var(--ink-soft);text-decoration:none;transition:background .14s ease,color .14s ease
 }
-.bar nav a:hover,.bar nav a[aria-current="page"]{color:var(--ink)}
+.bar nav a:hover{background:var(--line-soft);color:var(--ink)}
+.bar nav a[aria-current="page"]{background:var(--accent);color:var(--accent-ink);font-weight:500}
+@media (prefers-reduced-motion:reduce){.bar nav a{transition:none}}
+@media(max-width:520px){
+  .brand{font-size:16px;gap:8px}
+  .brand svg{width:25px;height:25px}
+  .bar nav a{padding:5px 9px;font-size:10.5px}
+}
 
 /* ---------- headers ---------- */
-.page-head{padding:44px 0 26px;border-bottom:1px solid var(--line)}
+.page-head{padding:26px 0 24px;border-bottom:1px solid var(--line)}
 .eyebrow{
   font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
   color:var(--ink-faint);margin:0 0 14px
 }
 .eyebrow a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
-.eyebrow a:hover{color:var(--ink)}
+.eyebrow a:hover{color:var(--ink);border-color:var(--accent-text)}
+.eyebrow a:first-of-type::before{content:"← ";border:0;color:var(--accent-text)}
 h1{
   font-family:var(--display);font-weight:800;font-size:clamp(32px,5.2vw,54px);
   line-height:1.04;letter-spacing:-.02em;margin:0;text-wrap:balance;max-width:20ch
@@ -668,7 +685,7 @@ footer.site p{margin:0;max-width:70ch}
 
 /* ---------- сторінка мультфільму ---------- */
 .film-page{max-width:1260px}
-.film-heading{padding:clamp(24px,4vw,52px) 0 20px;border-bottom:0}
+.film-heading{padding:clamp(18px,2.4vw,30px) 0 20px;border-bottom:0}
 .film-heading h1{max-width:24ch}
 .film-heading .orig{margin:6px 0 0}
 .film-facts{
