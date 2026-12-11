@@ -12,14 +12,18 @@
   // версію ресурсів підставляє build.py — щоб браузер не показував стару картинку
   const V = window.ASSET_V ? `?v=${window.ASSET_V}` : "";
   const isRemote = (src) => /^https?:/.test(src);
-  const hasArt = (m) => isRemote(m.poster) || HAS_POSTER.has(m.id);
+  // свій малюнок, зовнішня адреса або кадр із фільму
+  const hasArt = (m) => isRemote(m.poster) || HAS_POSTER.has(m.id) || !!STILL[m.id];
   // мова звуку вбудованого відео: підпис поруч із кнопкою «Дивитися тут»
   const LANG_TAG = { uk: " · укр", en: " · англ.", none: " · без слів" };
   const langTag = (m) => LANG_TAG[m.videoLang] ?? "";
-  const posterSrc = (m) => (isRemote(m.poster) ? m.poster : m.poster + V);
+  const posterSrc = (m) =>
+    isRemote(m.poster) ? m.poster : HAS_POSTER.has(m.id) ? m.poster + V : STILL[m.id];
   const FAV_KEY = "multiky:favorites";
   // які картинки реально лежать у art/ — список підставляє build.py
   const HAS_POSTER = new Set(window.POSTERS || []);
+  // якщо свого малюнка немає — беремо перший кадр із фільму
+  const STILL = window.STILLS || {};
 
   /* ---------- стан ---------- */
   const state = {
@@ -186,7 +190,7 @@
   /* ---------- картка ---------- */
   const posterHTML = (m, cls, priority = false) =>
     `<div class="poster ${cls}" style="--c:var(--t-${m.themes[0]})" ` +
-    `data-letter="${esc(m.title.trim()[0])}">` +
+    `data-letter="${esc(m.title.trim())}">` +
     (hasArt(m)
       ? `<img src="${esc(posterSrc(m))}" alt="" ` +
         `${priority ? 'fetchpriority="high"' : 'loading="lazy"'} onerror="posterFail(this)">`

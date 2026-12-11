@@ -47,13 +47,23 @@ def load_data_js():
     return grab("CATALOG_META"), grab("MOVIES")
 
 
+def first_still(slug):
+    """Перший кадр із stills.json — ним підміняємо постер, якщо свого малюнка нема."""
+    return (STILLS.get(slug) or {}).get("images", [None])[0]
+
+
 def has_art(it):
-    """Картинка є, якщо вона лежить у src/art або це зовнішня адреса."""
-    return it["poster"].startswith("http") or it["slug"] in POSTERS
+    """Картинка є: свій малюнок, зовнішня адреса або кадр із фільму."""
+    return (it["poster"].startswith("http") or it["slug"] in POSTERS
+            or bool(first_still(it["slug"])))
 
 
 def poster_src(it, prefix=""):
-    return it["poster"] if it["poster"].startswith("http") else f'{prefix}{it["poster"]}?v={ASSET_V}'
+    if it["poster"].startswith("http"):
+        return it["poster"]
+    if it["slug"] in POSTERS:
+        return f'{prefix}{it["poster"]}?v={ASSET_V}'
+    return first_still(it["slug"]) or ""
 
 
 def available_posters():
@@ -78,10 +88,10 @@ def asset_version():
 
 
 ASSET_V = asset_version()
-POSTERS = available_posters()
-META, MOVIES = load_data_js()
 with open(os.path.join(ROOT, "src", "stills.json"), encoding="utf-8") as gallery_file:
     STILLS = json.load(gallery_file)
+POSTERS = available_posters()
+META, MOVIES = load_data_js()
 THEMES = META["themes"]
 SERVICES = META["services"]
 
@@ -289,8 +299,10 @@ def build_home():
         "про дружбу, емоції, сімʼю. Повчальні та розвиваючі, частину можна "
         "дивитися безкоштовно.",
         "", "",
-        extra='<script>window.POSTERS=%s;window.ASSET_V=%s</script>'
-             % (json.dumps(sorted(POSTERS)), json.dumps(ASSET_V))) + "\n" + shell + "\n</body>\n</html>\n"
+        extra='<script>window.POSTERS=%s;window.ASSET_V=%s;window.STILLS=%s</script>'
+             % (json.dumps(sorted(POSTERS)), json.dumps(ASSET_V),
+                json.dumps({k: v["images"][0] for k, v in STILLS.items() if v.get("images")},
+                           ensure_ascii=False))) + "\n" + shell + "\n</body>\n</html>\n"
     write("index.html", body)
     pages.append(("", "1.0"))
 

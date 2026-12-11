@@ -282,11 +282,15 @@ footer.site p{margin:0;max-width:70ch}
   background-image:linear-gradient(145deg,#ffffff38,#00000026)
 }
 .poster-card{aspect-ratio:16/10;border-bottom:1px solid var(--line)}
+/* на картці назва вже є під постером — у заглушці її не дублюємо */
+.poster.poster-card::after{content:""}
 .poster-detail{aspect-ratio:16/10;border-radius:10px;border:1px solid var(--line)}
 .poster-detail::after{font-size:54px}
 .poster::after{
   content:attr(data-letter);position:absolute;inset:0;display:grid;place-items:center;
-  color:#fff;font-family:var(--display);font-weight:800;font-size:46px;opacity:.55
+  padding:10px 14px;text-align:center;text-wrap:balance;
+  color:#fff;font-family:var(--display);font-weight:800;
+  font-size:clamp(15px,2.1vw,26px);line-height:1.15;letter-spacing:-.01em;opacity:.82
 }
 .poster img{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:cover}
 

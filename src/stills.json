@@ -430,5 +430,19 @@
       "https://i.ytimg.com/vi/hS6DX6-uuvg/hq2.jpg",
       "https://i.ytimg.com/vi/hS6DX6-uuvg/hq3.jpg"
     ]
+  },
+  "tachky": {
+    "source": "https://www.themoviedb.org/movie/920/images/backdrops",
+    "images": [
+      "https://image.tmdb.org/t/p/w780/sd4xN5xi8tKRPrJOWwNiZEile7f.jpg",
+      "https://image.tmdb.org/t/p/w780/vABOhCPfvm1g0cKNzQXwK8EyQ5z.jpg",
+      "https://image.tmdb.org/t/p/w780/sOLgkBKf1gjMRc4yXxM5aciXdfr.jpg"
+    ]
+  },
+  "robokar-poli": {
+    "source": "https://www.themoviedb.org/tv/61194/images/backdrops",
+    "images": [
+      "https://image.tmdb.org/t/p/w780/8Tvmia6usI20KUnDkc9UltAfwmG.jpg"
+    ]
   }
 }
