@@ -91,7 +91,7 @@ ITEMS = [{
     "co": m["country"], "f": "series" if m["format"] in ("short", "series") else "film",
     "d": m["duration"], "age": m["ageMin"], "th": m["themes"], "desc": m["description"],
     "more": m["value"], "ask": m["question"], "story": m.get("story", ""), "sv": m["service"], "poster": m["poster"], "yt": m.get("youtubeId"), "links": m.get("watchLinks", []), "format": m["format"],
-    "ytlang": m.get("videoLang", "uk"),
+    "ytlang": m.get("videoLang", "uk"), "agegrp": m["age"],
 } for m in MOVIES]
 TH = {t["k"]: t for t in THEMES}
 pages = []  # (шлях, пріоритет) для sitemap
@@ -187,6 +187,10 @@ def site_footer(prefix):
     return (f'<footer class="site"><div class="wrap">'
             f'<p>Каталог для батьків і вихователів: {len(ITEMS)} мультфільмів і серіалів, '
             f'посортованих за темами. Вік — орієнтир, а не правило.</p>'
+            f'<p class="foot-ages">За віком: '
+            + " · ".join(f'<a href="{e(prefix)}vik/{a["slug"]}/">{e(a["h1"].replace("для дітей ", ""))}</a>'
+                         for a in AGES)
+            + f'</p>'
             f'<p><a href="{e(prefix)}pro/">Як складений каталог і де це дивитися в Україні</a></p>'
             f'</div></footer>')
 
@@ -328,6 +332,88 @@ def build_theme(t):
 """
     write(f'temy/{t["slug"]}/index.html', body)
     pages.append((f'temy/{t["slug"]}/', "0.9"))
+
+
+
+# ---------------------------------------------------------------- сторінки за віком
+# Назви підібрані під те, як люди справді шукають: «мультики для дітей 4 5 років».
+AGES = [
+    {"slug": "2-3-roky", "lo": 0, "hi": 3, "h1": "для дітей 2–3 років",
+     "query": "для дітей 2 3 роки", "gen": "наймолодших",
+     "intro": "Перші мультики в житті дитини. Короткі серії без злодіїв і гучних "
+              "конфліктів, повільний темп, прості сюжети про щоденні справи: погратися, "
+              "поїсти, помиритися. Такі історії не перезбуджують перед сном, і їх зручно "
+              "дивитися по одній серії."},
+    {"slug": "4-5-rokiv", "lo": 4, "hi": 5, "h1": "для дітей 4–5 років",
+     "query": "для дітей 4 5 років", "gen": "дошкільнят",
+     "intro": "Вік, коли дитина вже тримає увагу на цілій історії та впізнає себе в "
+              "героях. Тут зʼявляються перші справжні конфлікти — ревнощі, страх темряви, "
+              "образа на друга — і разом із ними перші приклади, як із цим упоратися."},
+    {"slug": "6-7-rokiv", "lo": 6, "hi": 7, "h1": "для дітей 6–7 років",
+     "query": "для дітей 6 7 років", "gen": "молодших школярів",
+     "intro": "Найбільша частина каталогу. Дитина йде в школу, і мультики стають "
+              "складнішими: тут уже є несправедливість, втрата, тиск однолітків. Саме в "
+              "цьому віці історія може вперше по-справжньому зачепити — тому поруч із "
+              "кожною назвою написано, що саме може налякати."},
+    {"slug": "8-9-rokiv", "lo": 8, "hi": 99, "h1": "для дітей 8–9 років і старших",
+     "query": "для дітей 8 9 років", "gen": "старших дітей",
+     "intro": "Для тих, кому прості історії вже нудні. Тут є війна, дорослішання, "
+              "складні рішення й герої, які помиляються по-справжньому. Більшість цих "
+              "мультфільмів дорослим цікаво дивитися разом із дитиною."},
+]
+
+
+def build_age(a):
+    sel = sorted([i for i in ITEMS if a["lo"] <= i["age"] <= a["hi"]],
+                 key=lambda x: (x["age"], x["t"]))
+    n = len(sel)
+    long_title = f'Мультики {a["query"]} українською — {n} {plural(n, MULTYK)}'
+    title = long_title if len(long_title) <= 60 else f'Мультики {a["query"]} — {n} {plural(n, MULTYK)}'
+    desc = (f'{n} {plural(n, MULTYK)} {a["query"]}, українською: про що кожен, '
+            f'скільки триває, де легально дивитися в Україні та що спитати в дитини '
+            f'після перегляду.')
+    rows = []
+    for o in AGES:
+        cur = ' aria-current="page"' if o["slug"] == a["slug"] else ""
+        cnt = sum(1 for i in ITEMS if o["lo"] <= i["age"] <= o["hi"])
+        rows.append(
+            '<a class="theme-btn" style="--c:var(--accent-text)"%s href="../%s/">'
+            '<span class="dot"></span><span>%s</span><span class="n">%d</span></a>'
+            % (cur, e(o["slug"]), e(o["h1"].capitalize()), cnt))
+    others = "".join(rows)
+    body = f"""{head(title, desc, "../../", f'vik/{a["slug"]}/')}
+{bar("../../")}
+<div class="wrap">
+<header class="page-head">
+  <p class="eyebrow"><a href="../../">Каталог</a> · вік</p>
+  <h1>Мультики <em>{e(a["h1"])}</em></h1>
+  <p class="lede">{e(a["intro"])}</p>
+</header>
+<div class="shell">
+  <nav class="rail" aria-label="Вік">
+    <p class="rail-title">Інший вік</p>
+    <div class="theme-list">
+{others}
+    </div>
+    <p class="rail-title" style="margin-top:18px">Теми</p>
+    <div class="theme-list">
+{theme_rail("../../")}
+    </div>
+  </nav>
+  <section>
+    <p class="count">{n} {plural(n)} для {e(a["gen"])}</p>
+    <div class="grid">
+{chr(10).join(card(i, "../../") for i in sel)}
+    </div>
+  </section>
+</div>
+</div>
+{site_footer("../../")}
+</body>
+</html>
+"""
+    write(f'vik/{a["slug"]}/index.html', body)
+    pages.append((f'vik/{a["slug"]}/', "0.9"))
 
 
 # ---------------------------------------------------------------- сторінка мультфільму
@@ -615,13 +701,15 @@ def main():
     build_home()
     for t in THEMES:
         build_theme(t)
+    for a in AGES:
+        build_age(a)
     for i in ITEMS:
         build_item(i)
     build_about()
     build_404()
     build_sitemap()
     print(f"  адреса: {SITE_URL}" + ("" if DOMAIN else "  (власний домен не задано)"))
-    print(f"  готово: {len(THEMES)} сторінок тем, {len(ITEMS)} сторінок мультфільмів, "
+    print(f"  готово: {len(THEMES)} сторінок тем, {len(AGES)} сторінок за віком, {len(ITEMS)} сторінок мультфільмів, "
           f"головна, «про каталог», 404 → docs/")
 
 
