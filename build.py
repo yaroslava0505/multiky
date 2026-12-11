@@ -541,15 +541,6 @@ def build_item(it):
 <div class="film-layout">
   <div class="film-main">
     {cover}
-    {stills}
-    <section class="film-description">
-      <h2>Про що історія</h2>
-      <p>{e(it["desc"])}</p>
-      {story}
-      <p>{e(it["more"])}</p>
-      {tags_line(it, "../../")}
-    </section>
-    {player}
   </div>
   <aside class="film-aside">
     <section class="film-question" style="--c:var(--t-{it["th"][0]})">
@@ -563,6 +554,17 @@ def build_item(it):
       <div class="film-watch-links">{watch_links}</div>
     </section>
   </aside>
+</div>
+<div class="film-wide">
+  {player}
+  <section class="film-description">
+    <h2>Про що історія</h2>
+    <p>{e(it["desc"])}</p>
+    {story}
+    <p>{e(it["more"])}</p>
+    {tags_line(it, "../../")}
+  </section>
+  {stills}
 </div>
 {also}
 </main>
