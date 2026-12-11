@@ -505,24 +505,29 @@ def build_item(it):
         f'allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen">'
         f'</iframe></div>') if it.get("yt") else ""
     story = f'<p>{e(it["story"])}</p>' if it["story"] else ""
-    cover_src = frames[0] if frames else poster
-    cover = (
-        f'<figure class="film-cover"><img src="{e(cover_src)}" alt="{e(image_alt)}" fetchpriority="high">'
-        f'<figcaption>{"Кадр" if frames else "Ілюстрація каталогу"}'
-        + (f' · <a href="{e(source)}">{e(source_name)}</a>' if frames else "")
-        + '</figcaption></figure>'
-    ) if cover_src else ""
+    shots = frames if frames else ([poster] if poster else [])
+    cover = ""
+    if shots:
+        imgs = []
+        for n, url in enumerate(shots):
+            attrs = ' class="is-active" fetchpriority="high"' if n == 0 else ' loading="lazy"'
+            alt = e(image_alt) if n == 0 else ""
+            imgs.append('<img src="%s" alt="%s"%s>' % (e(url), alt, attrs))
+        dots = ""
+        if len(shots) > 1:
+            dots = '<div class="shot-dots" role="group" aria-label="Кадри">' + "".join(
+                '<button type="button" aria-label="Кадр %d"%s></button>'
+                % (n + 1, ' aria-current="true"' if n == 0 else "")
+                for n in range(len(shots))) + "</div>"
+        caption = "Кадр" if frames else "Ілюстрація каталогу"
+        if frames:
+            caption += ' · <a href="%s">%s</a>' % (e(source), e(source_name))
+        if len(shots) > 1:
+            caption += " · %d кадри" % len(shots) if len(shots) < 5 else " · %d кадрів" % len(shots)
+        cover = ('<figure class="film-cover film-shots">'
+                 '<div class="shots">%s%s</div>'
+                 '<figcaption>%s</figcaption></figure>' % ("".join(imgs), dots, caption))
     stills = ""
-    if len(frames) > 1:
-        stills = (
-            '<section class="film-gallery" aria-labelledby="film-gallery-title">'
-            '<h2 id="film-gallery-title">Кадри</h2><div class="film-stills">'
-            + "".join(
-                f'<a href="{e(url)}"><img src="{e(url)}" loading="lazy" decoding="async" '
-                f'alt="{e(it["t"])} — кадр {n}"></a>' for n, url in enumerate(frames[1:], 2)
-            )
-            + '</div></section>'
-        )
     watch_links = "".join(
         f'<a class="btn-ghost" href="{e(link["url"])}">{e(link["name"])}</a>'
         for link in it["links"]
@@ -569,6 +574,7 @@ def build_item(it):
 {also}
 </main>
 {site_footer("../../")}
+<script src="../../film.js?v={ASSET_V}" defer></script>
 </body>
 </html>
 """
@@ -691,7 +697,7 @@ def main():
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     os.makedirs(OUT)
-    for f in ("style.css", "data.js", "app.js"):
+    for f in ("style.css", "data.js", "app.js", "film.js"):
         shutil.copy(os.path.join(ROOT, "src", f), os.path.join(OUT, f))
     art = os.path.join(ROOT, "src", "art")
     if os.path.isdir(art):

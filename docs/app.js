@@ -31,6 +31,7 @@
     theme: new Set(),
     service: new Set(),
     onlyUa: false,
+    onlyEn: false,
   };
 
   /* ---------- обране ---------- */
@@ -65,7 +66,7 @@
   };
   const anyFilter = () =>
     state.q || state.age.size || state.cat.size || state.fmt.size ||
-    state.theme.size || state.service.size || state.onlyUa;
+    state.theme.size || state.service.size || state.onlyUa || state.onlyEn;
 
   /* ---------- фільтрація ---------- */
   const matchAge = (m) =>
@@ -88,6 +89,8 @@
         if (state.onlyUa && m.videoLang !== "uk") return false;
       }
       if (!matchAge(m)) return false;
+      // англомовні не показуємо, доки не ввімкнуть окрему кнопку
+      if (state.onlyEn ? m.uaAudio !== "no" : m.uaAudio === "no") return false;
       if (state.onlyUa && m.uaAudio !== "yes") return false;
       if (state.service.size && !state.service.has(META.services[m.service].g)) return false;
       // у межах однієї групи — АБО, між групами — І
@@ -139,8 +142,15 @@
   ];
 
   const onlyUa = $("only-ua");
+  const onlyEn = $("only-en");
   onlyUa.addEventListener("click", () => {
     state.onlyUa = !state.onlyUa;
+    if (state.onlyUa) state.onlyEn = false;   // взаємно виключні
+    render();
+  });
+  onlyEn.addEventListener("click", () => {
+    state.onlyEn = !state.onlyEn;
+    if (state.onlyEn) state.onlyUa = false;
     render();
   });
 
@@ -235,6 +245,8 @@
     }});
     if (state.onlyUa) chips.push({ label: "Тільки українською",
       clear: () => { state.onlyUa = false; } });
+    if (state.onlyEn) chips.push({ label: "Англійською",
+      clear: () => { state.onlyEn = false; } });
     GROUPS.forEach(([, set]) => {
       set.forEach((value) => {
         const entry = filterButtons.find((x) => x.set === set && x.value === value);
@@ -378,6 +390,7 @@
     state.q = "";
     [state.age, state.cat, state.fmt, state.theme, state.service].forEach((s) => s.clear());
     state.onlyUa = false;
+    state.onlyEn = false;
     $("q").value = "";
     render();
   };
@@ -403,6 +416,7 @@
     $("reset").hidden = !anyFilter();
     allThemes.setAttribute("aria-pressed", !state.theme.size);
     onlyUa.setAttribute("aria-pressed", state.onlyUa);
+    onlyEn.setAttribute("aria-pressed", state.onlyEn);
     filterButtons.forEach(({ button, set, value }) =>
       button.setAttribute("aria-pressed", set.has(value)));
     quickFilters.forEach(({ id, set, empty }) => {
@@ -417,7 +431,8 @@
     $("grid").innerHTML = list.map(cardHTML).join("");
     $("fav-count").textContent = favs.size;
     $("play-count").textContent = MOVIES.filter(
-      (x) => x.youtubeId && !(state.onlyUa && x.videoLang !== "uk")).length;
+      (x) => x.youtubeId && (state.onlyEn ? x.uaAudio === "no" : x.uaAudio !== "no") &&
+             !(state.onlyUa && x.videoLang !== "uk")).length;
   }
 
   /* заглушка для картинки, якої ще немає */
