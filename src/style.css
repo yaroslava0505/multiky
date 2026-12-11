@@ -618,6 +618,10 @@ footer.site p{margin:0;max-width:70ch}
 
 /* ---------- відеоплеєр ---------- */
 .badge-play{background:#e8402a!important;border-color:#e8402a!important;color:#fff8ee!important}
+.badge-ua{
+  margin-left:2px;padding:0 5px;border-radius:999px;background:#ffd37a;color:#36190f;
+  font-weight:800;font-size:.86em
+}
 .badge-where{
   background:#36190fcc!important;border-color:#36190f00!important;color:#fff3df!important;
   font-weight:500!important

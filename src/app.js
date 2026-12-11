@@ -14,7 +14,7 @@
   const isRemote = (src) => /^https?:/.test(src);
   const hasArt = (m) => isRemote(m.poster) || HAS_POSTER.has(m.id);
   // мова звуку вбудованого відео: підпис поруч із кнопкою «Дивитися тут»
-  const LANG_TAG = { uk: "", en: " · англ.", none: " · без слів" };
+  const LANG_TAG = { uk: " · укр", en: " · англ.", none: " · без слів" };
   const langTag = (m) => LANG_TAG[m.videoLang] ?? "";
   const posterSrc = (m) => (isRemote(m.poster) ? m.poster : m.poster + V);
   const FAV_KEY = "multiky:favorites";
@@ -190,7 +190,8 @@
       `<div class="poster-badges"><span>${m.ageMin}+</span>` +
       // при фільтрі «тільки українською» не пропонуємо дивитися тут англійською
       (!m.youtubeId || (state.onlyUa && m.videoLang !== "uk")
-        ? `<span class="badge-where">${esc(META.services[m.service].short || META.services[m.service].n)}</span>`
+        ? `<span class="badge-where">${esc(META.services[m.service].short || META.services[m.service].n)}` +
+          `${m.uaAudio === "yes" ? ' <b class="badge-ua">укр</b>' : ""}</span>`
         : "") +
       (m.youtubeId && !(state.onlyUa && m.videoLang !== "uk") ? `<span class="badge-play"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Дивитися тут${esc(langTag(m))}</span>` : "") + `<span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${esc(m.duration)}</span></div>` +
       `<button type="button" class="fav" data-fav="${esc(m.id)}" ` +
