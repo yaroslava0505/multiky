@@ -29,7 +29,8 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{
   font-family:var(--display);font-weight:800;font-size:16px;letter-spacing:-.01em;
   text-decoration:none
 }
-.brand span{color:var(--accent-text)}
+.brand span{color:inherit}
+.brand .brand-accent{color:var(--accent-text)}
 .bar nav{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap}
 .bar nav a{
   font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;
@@ -387,6 +388,7 @@ footer.site p{margin:0;max-width:70ch}
 .cinema-home .bar .wrap{align-items:center;padding-block:12px}
 .cinema-home .brand{display:flex;align-items:center;gap:10px;font-size:clamp(18px,2vw,29px);line-height:1}
 .cinema-home .brand span{color:inherit}
+.cinema-home .brand .brand-accent{color:var(--accent-text)}
 .cinema-home .brand svg{width:40px;height:40px;color:#f67e26;flex:none}
 .cinema-home .bar nav{align-items:center;gap:6px}
 .cinema-home .bar nav a{

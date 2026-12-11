@@ -23,7 +23,7 @@ SITE_URL = f"https://{DOMAIN}" if DOMAIN else "https://yaroslava0505.github.io/m
 # Аналітика без куків і без банера згоди. Впишіть код сайту з goatcounter.com
 # (наприклад "multyky") — лічильник зʼявиться на всіх сторінках.
 ANALYTICS = ""
-SITE_NAME = "Мультфільми за темами"
+SITE_NAME = "Мультики українською"
 FONTS = ("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;"
          "12..96,700;12..96,800&family=Spectral:ital,wght@0,400;0,600;1,400&"
          "family=IBM+Plex+Mono:wght@400;500&display=swap")
@@ -163,8 +163,8 @@ def head(title, desc, prefix, path, extra="", image=None, image_alt=None):
 
 
 def bar(prefix, current=""):
-    nav = [("Каталог", prefix + "index.html" if prefix else "index.html", "home"),
-           ("Про каталог", prefix + "pro/", "pro")]
+    nav = [("Усі мультики", prefix + "index.html" if prefix else "index.html", "home"),
+           ("Як обираємо", prefix + "pro/", "pro")]
     parts = []
     for t, u, k in nav:
         cur = ' aria-current="page"' if k == current else ''
@@ -177,7 +177,8 @@ def bar(prefix, current=""):
         '<path d="m16 22 10 6-10 6z" fill="#fff8ee"/>'
         '</svg>' if current == "home" else ""
     )
-    brand = f'{icon}<span>Мультфільми<br>за темами</span>' if icon else 'Мультфільми <span>за темами</span>'
+    brand = (f'{icon}<span>Мультики<br><span class="brand-accent">українською</span></span>'
+             if icon else 'Мультики <span class="brand-accent">українською</span>')
     return (f'<div class="bar"><div class="wrap">'
             f'<a class="brand" href="{e(home)}">{brand}</a>'
             f'<nav>{links}</nav></div></div>')
@@ -185,13 +186,14 @@ def bar(prefix, current=""):
 
 def site_footer(prefix):
     return (f'<footer class="site"><div class="wrap">'
-            f'<p>Каталог для батьків і вихователів: {len(ITEMS)} мультфільмів і серіалів, '
-            f'посортованих за темами. Вік — орієнтир, а не правило.</p>'
+            f'<p>Для батьків і вихователів: {len(ITEMS)} {plural(len(ITEMS), MULTYK)} '
+            f'українською — за темами й за віком. '
+            f'Вік — орієнтир, а не правило.</p>'
             f'<p class="foot-ages">За віком: '
             + " · ".join(f'<a href="{e(prefix)}vik/{a["slug"]}/">{e(a["h1"].replace("для дітей ", ""))}</a>'
                          for a in AGES)
             + f'</p>'
-            f'<p><a href="{e(prefix)}pro/">Як складений каталог і де це дивитися в Україні</a></p>'
+            f'<p><a href="{e(prefix)}pro/">Як ми обираємо мультики і де їх дивитися</a></p>'
             f'</div></footer>')
 
 
@@ -307,7 +309,7 @@ def build_theme(t):
 {bar("../../")}
 <div class="wrap">
 <header class="page-head">
-  <p class="eyebrow"><a href="../../">Каталог</a> · тема</p>
+  <p class="eyebrow"><a href="../../">Усі мультики</a> · тема</p>
   <h1>Мультфільми про <em>{e(t["gen"])}</em></h1>
   <p class="lede">{e(t["intro"])}</p>
 </header>
@@ -351,7 +353,7 @@ AGES = [
               "образа на друга — і разом із ними перші приклади, як із цим упоратися."},
     {"slug": "6-7-rokiv", "lo": 6, "hi": 7, "h1": "для дітей 6–7 років",
      "query": "для дітей 6 7 років", "gen": "молодших школярів",
-     "intro": "Найбільша частина каталогу. Дитина йде в школу, і мультики стають "
+     "intro": "Найбільший розділ. Дитина йде в школу, і мультики стають "
               "складнішими: тут уже є несправедливість, втрата, тиск однолітків. Саме в "
               "цьому віці історія може вперше по-справжньому зачепити — тому поруч із "
               "кожною назвою написано, що саме може налякати."},
@@ -385,7 +387,7 @@ def build_age(a):
 {bar("../../")}
 <div class="wrap">
 <header class="page-head">
-  <p class="eyebrow"><a href="../../">Каталог</a> · вік</p>
+  <p class="eyebrow"><a href="../../">Усі мультики</a> · вік</p>
   <h1>Мультики <em>{e(a["h1"])}</em></h1>
   <p class="lede">{e(a["intro"])}</p>
 </header>
@@ -471,7 +473,7 @@ def build_item(it):
     if minutes and it["f"] != "series":
         media["duration"] = f"PT{minutes[1]}M"
     crumbs = [
-        ("Каталог", f"{SITE_URL}/"),
+        ("Усі мультики", f"{SITE_URL}/"),
         (main["label"], f'{SITE_URL}/temy/{main["slug"]}/'),
         (it["t"], canonical),
     ]
@@ -519,7 +521,7 @@ def build_item(it):
                 '<button type="button" aria-label="Кадр %d"%s></button>'
                 % (n + 1, ' aria-current="true"' if n == 0 else "")
                 for n in range(len(shots))) + "</div>"
-        caption = "Кадр" if frames else "Ілюстрація каталогу"
+        caption = "Кадр" if frames else "Ілюстрація"
         if frames:
             caption += ' · <a href="%s">%s</a>' % (e(source), e(source_name))
         if len(shots) > 1:
@@ -536,7 +538,7 @@ def build_item(it):
 {bar("../../")}
 <main class="wrap film-page">
 <header class="page-head film-heading">
-  <nav class="eyebrow" aria-label="Навігаційний шлях"><a href="../../">Каталог</a> · <a href="../../temy/{main["slug"]}/">{e(main["label"])}</a></nav>
+  <nav class="eyebrow" aria-label="Навігаційний шлях"><a href="../../">Усі мультики</a> · <a href="../../temy/{main["slug"]}/">{e(main["label"])}</a></nav>
   <h1>{e(it["t"])}</h1>
   {orig}
   <ul class="film-facts" aria-label="Про мультфільм">
@@ -594,14 +596,14 @@ def build_about():
         + ", ".join(e(x["t"]) for x in sorted(v, key=lambda x: x["t"])[:6])
         + ("…" if len(v) > 6 else "") + "</li>"
         for g, v in sorted(rows.items(), key=lambda kv: -len(kv[1])))
-    body = f"""{head("Як обрати мультик дитині — про каталог",
+    body = f"""{head("Як обрати мультик дитині — за віком і темою",
         "Як обрати мультик за віком дитини, що означають вікові позначки й де мультики "
         "українською легально доступні: sweet.tv, Megogo, Netflix, Apple TV, YouTube.", "../", "pro/")}
 {bar("../", "pro")}
 <div class="wrap">
 <header class="page-head">
-  <p class="eyebrow"><a href="../">Каталог</a> · про проєкт</p>
-  <h1>Як складений цей каталог</h1>
+  <p class="eyebrow"><a href="../">Усі мультики</a> · про проєкт</p>
+  <h1>Як ми обираємо мультики</h1>
   <p class="lede">Коротко про принцип відбору, про те, що означає вік у карточках,
   і про те, де мультфільми легально доступні українському глядачеві.</p>
 </header>
@@ -644,7 +646,7 @@ def build_about():
   сайти з «безкоштовно онлайн» не раджу: там немає стабільного українського дубляжу й повно
   рекламних вікон, на які дитина натисне раніше за вас.</p>
 
-  <h2>Як доповнити каталог</h2>
+  <h2>Як додати мультик</h2>
   <p>Усі дані лежать в одному файлі <b>data.json</b>: вісім тем і масив назв. Щоб додати
   мультфільм, допишіть обʼєкт у «items» і запустіть <b>python3 build.py</b> — сторінки,
   перелінковка між темами і sitemap перезберуться самі.</p>
@@ -666,7 +668,7 @@ def build_404():
 <header class="page-head">
   <p class="eyebrow">404</p>
   <h1>Такої сторінки <em>немає</em></h1>
-  <p class="lede">Можливо, адреса змінилася. Повний каталог —
+  <p class="lede">Можливо, адреса змінилася. Усі мультики —
   <a href="./">на головній</a>.</p>
 </header>
 </div>
