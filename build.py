@@ -162,9 +162,10 @@ def head(title, desc, prefix, path, extra="", image=None, image_alt=None):
         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
         f'<link rel="stylesheet" href="{FONTS}">',
         f'<link rel="stylesheet" href="{prefix}style.css?v={ASSET_V}">',
-        '<link rel="icon" href="data:image/svg+xml,'
-        '%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E'
-        '%3Ctext y=%2226%22 font-size=%2228%22%3E%F0%9F%8E%AC%3C/text%3E%3C/svg%3E">',
+        f'<link rel="icon" href="{prefix}favicon.svg?v={ASSET_V}" type="image/svg+xml">',
+        f'<link rel="icon" href="{prefix}favicon.ico?v={ASSET_V}" sizes="any">',
+        f'<link rel="icon" href="{prefix}favicon-192.png?v={ASSET_V}" type="image/png" sizes="192x192">',
+        f'<link rel="apple-touch-icon" href="{prefix}apple-touch-icon.png?v={ASSET_V}">',
         extra,
         '</head>',
         '<body>',
@@ -718,7 +719,9 @@ def main():
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     os.makedirs(OUT)
-    for f in ("style.css", "data.js", "app.js", "film.js"):
+    for f in ("style.css", "data.js", "app.js", "film.js",
+              "favicon.svg", "favicon.ico", "favicon-16.png", "favicon-32.png",
+              "favicon-48.png", "favicon-192.png", "favicon-512.png", "apple-touch-icon.png"):
         shutil.copy(os.path.join(ROOT, "src", f), os.path.join(OUT, f))
     art = os.path.join(ROOT, "src", "art")
     if os.path.isdir(art):
