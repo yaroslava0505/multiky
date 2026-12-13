@@ -22,7 +22,7 @@ SITE_URL = f"https://{DOMAIN}" if DOMAIN else "https://yaroslava0505.github.io/m
 
 # Аналітика без куків і без банера згоди. Впишіть код сайту з goatcounter.com
 # (наприклад "multyky") — лічильник зʼявиться на всіх сторінках.
-ANALYTICS = ""
+ANALYTICS = "multyky"
 SITE_NAME = "Мультики українською"
 FONTS = ("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;"
          "12..96,700;12..96,800&family=Spectral:ital,wght@0,400;0,600;1,400&"
