@@ -23,6 +23,8 @@ SITE_URL = f"https://{DOMAIN}" if DOMAIN else "https://yaroslava0505.github.io/m
 # Аналітика без куків і без банера згоди. Впишіть код сайту з goatcounter.com
 # (наприклад "multyky") — лічильник зʼявиться на всіх сторінках.
 ANALYTICS = "multyky"
+# Навчальні картки ще в розробці: поки False, сторінки /kartky/ і пункту меню на сайті немає.
+CARDS_PUBLIC = False
 SITE_NAME = "Мультики українською"
 FONTS = ("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;"
          "12..96,700;12..96,800&family=Spectral:ital,wght@0,400;0,600;1,400&"
@@ -181,9 +183,10 @@ def head(title, desc, prefix, path, extra="", image=None, image_alt=None):
 
 def bar(prefix, current=""):
     nav = [("Мультики", prefix + "index.html" if prefix else "index.html", "home"),
-           ("Ігри", prefix + "ihry/", "ihry"),
-           ("Картки", prefix + "kartky/", "kartky"),
-           ("Як обираємо", prefix + "pro/", "pro")]
+           ("Ігри", prefix + "ihry/", "ihry")]
+    if CARDS_PUBLIC:
+        nav.append(("Картки", prefix + "kartky/", "kartky"))
+    nav.append(("Як обираємо", prefix + "pro/", "pro"))
     parts = []
     for t, u, k in nav:
         cur = ' aria-current="page"' if k == current else ''
@@ -902,7 +905,8 @@ def main():
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     os.makedirs(OUT)
-    for f in ("style.css", "data.js", "app.js", "film.js", "cards.js", "cards-data.js",
+    cards_files = ("cards.js", "cards-data.js") if CARDS_PUBLIC else ()
+    for f in ("style.css", "data.js", "app.js", "film.js", *cards_files,
               "favicon.svg", "favicon.ico", "favicon-16.png", "favicon-32.png",
               "favicon-48.png", "favicon-192.png", "favicon-512.png", "apple-touch-icon.png"):
         shutil.copy(os.path.join(ROOT, "src", f), os.path.join(OUT, f))
@@ -923,7 +927,8 @@ def main():
         build_item(i)
     build_about()
     build_games()
-    build_cards()
+    if CARDS_PUBLIC:
+        build_cards()
     build_404()
     build_sitemap()
     print(f"  адреса: {SITE_URL}" + ("" if DOMAIN else "  (власний домен не задано)"))
