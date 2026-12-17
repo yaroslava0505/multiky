@@ -360,7 +360,7 @@ footer.site p{margin:0;max-width:70ch}
   box-shadow:0 2px 5px #5c301117
 }
 .game-head{display:flex;align-items:center;gap:14px}
-.game-icon{width:56px;height:56px;border-radius:14px;flex:none;display:block}
+.game-icon{width:40px;height:40px;border-radius:50%;flex:none;display:block}
 .game-head h2{margin:0 0 2px;font:800 21px/1.2 var(--display)}
 .game-tagline{margin:0;color:var(--ink-soft);font-size:14.5px}
 .game-shot{
