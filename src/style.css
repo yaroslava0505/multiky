@@ -373,6 +373,26 @@ footer.site p{margin:0;max-width:70ch}
 .game-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:4px}
 .game-soon{color:var(--ink-faint);font-size:13.5px;font-family:var(--mono)}
 
+.games-strip-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.2vw,20px)}
+@media (max-width:720px){.games-strip-list{grid-template-columns:1fr}}
+.game-mini{
+  display:flex;align-items:center;gap:14px;padding:12px 14px;
+  border:2px solid #f0d4b2;border-radius:18px;background:#fffdf7
+}
+.game-mini img{width:52px;height:52px;flex:none;border-radius:50%}
+.game-mini-text{flex:1;min-width:0}
+.game-mini h3{margin:0 0 2px;font:800 18px/1.2 var(--display)}
+.game-mini h3 a{text-decoration:none}
+.game-mini h3 a:hover{text-decoration:underline;text-underline-offset:3px}
+.game-mini p{margin:0;font-size:14.5px;line-height:1.4;color:var(--ink-soft)}
+.game-mini .btn-primary{flex:none;padding:8px 14px;font-size:13.5px}
+@media (max-width:520px){
+  .game-mini{flex-wrap:wrap;gap:10px 12px}
+  .game-mini .btn-primary{flex:1 1 100%}
+}
+.games-more{font:700 15px var(--display);color:var(--accent-text);text-decoration:none}
+.games-more:hover{text-decoration:underline;text-underline-offset:3px}
+
 /* ---------- модальне вікно ---------- */
 .modal{
   width:min(760px,calc(100vw - 32px));max-height:min(88vh,900px);padding:0;overflow:auto;
