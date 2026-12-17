@@ -351,6 +351,27 @@ footer.site p{margin:0;max-width:70ch}
 .btn-ghost{border:1px solid var(--line);background:var(--surface);color:var(--ink)}
 .btn-ghost:hover{border-color:var(--focus);background:#ffe5be}
 
+/* ---------- наші ігри ---------- */
+.games-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;padding:10px 0 20px}
+@media (max-width:720px){.games-grid{grid-template-columns:1fr}}
+.game-card{
+  display:flex;flex-direction:column;gap:14px;padding:22px;
+  border:1px solid var(--line);border-radius:14px;background:var(--surface);
+  box-shadow:0 2px 5px #5c301117
+}
+.game-head{display:flex;align-items:center;gap:14px}
+.game-icon{width:56px;height:56px;border-radius:14px;flex:none;display:block}
+.game-head h2{margin:0 0 2px;font:800 21px/1.2 var(--display)}
+.game-tagline{margin:0;color:var(--ink-soft);font-size:14.5px}
+.game-shot{
+  align-self:center;max-width:220px;width:100%;border-radius:12px;
+  border:1px solid var(--line);display:block
+}
+.game-card p{margin:0;font-size:15.5px}
+.game-meta{display:flex;flex-wrap:wrap;gap:6px}
+.game-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:4px}
+.game-soon{color:var(--ink-faint);font-size:13.5px;font-family:var(--mono)}
+
 /* ---------- модальне вікно ---------- */
 .modal{
   width:min(760px,calc(100vw - 32px));max-height:min(88vh,900px);padding:0;overflow:auto;

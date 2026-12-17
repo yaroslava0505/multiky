@@ -175,6 +175,7 @@ def head(title, desc, prefix, path, extra="", image=None, image_alt=None):
 
 def bar(prefix, current=""):
     nav = [("Усі мультики", prefix + "index.html" if prefix else "index.html", "home"),
+           ("Наші ігри", prefix + "ihry/", "ihry"),
            ("Як обираємо", prefix + "pro/", "pro")]
     parts = []
     for t, u, k in nav:
@@ -680,6 +681,71 @@ def build_about():
     pages.append(("pro/", "0.6"))
 
 
+def build_games():
+    games = [
+        {
+            "slug": "neuronchyk", "name": "Нейрончик",
+            "tagline": "Щоденні нейроігри для дітей 4–8 років",
+            "desc": "27 ігор у семи напрямах — увага, пам’ять, самоконтроль, гнучкість, "
+                    "простір, логіка і дві руки. З кожного напряму перші дві гри безкоштовні, "
+                    "решта відкривається однією покупкою «Повна версія» — без підписки. "
+                    "Працює офлайн, без реклами й акаунтів; вхід у батьківські налаштування "
+                    "захищено прикладом на додавання.",
+            "age": "4–8 років", "price": "Безкоштовно + одна покупка «Повна версія»",
+            "appstore": "https://apps.apple.com/ua/app/%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D1%87%D0%B8%D0%BA/id6833910355",
+        },
+        {
+            "slug": "foxi", "name": "Фоксі. Вчимося разом",
+            "tagline": "Навчальна гра для дітей 3–5 років українською",
+            "desc": "Лисеня Фоксі веде дитину у восьми напрямах: літери, цифри, кольори й форми, "
+                    "логіка та увага, мовлення, дрібна моторика, читання з 5 років і нейроігри. "
+                    "Застосунок питає вік і улюблені теми дитини й сам підбирає наступну гру. "
+                    "Повністю офлайн, без реклами, акаунтів і збору даних.",
+            "age": "3–5 років", "price": "Повністю безкоштовно",
+            "appstore": "https://apps.apple.com/ua/app/%D1%84%D0%BE%D0%BA%D1%81%D1%96-%D0%B2%D1%87%D0%B8%D0%BC%D0%BE%D1%81%D1%8F-%D1%80%D0%B0%D0%B7%D0%BE%D0%BC/id6823554529",
+        },
+    ]
+    cards = "".join(f"""
+<article class="game-card">
+  <div class="game-head">
+    <img class="game-icon" src="../art/game-{g["slug"]}-icon.webp?v={ASSET_V}" alt="" width="56" height="56">
+    <div><h2>{e(g["name"])}</h2><p class="game-tagline">{e(g["tagline"])}</p></div>
+  </div>
+  <img class="game-shot" src="../art/game-{g["slug"]}-shot.webp?v={ASSET_V}" alt="Скриншот гри «{e(g["name"])}»"
+       width="520" height="1130" loading="lazy">
+  <p>{e(g["desc"])}</p>
+  <div class="game-meta">
+    <span class="pill">{e(g["age"])}</span>
+    <span class="pill">{e(g["price"])}</span>
+  </div>
+  <div class="game-actions">
+    <a class="btn-primary" href="{e(g["appstore"])}" rel="noopener">Завантажити в App Store</a>
+    <span class="game-soon">Google Play — на розгляді</span>
+  </div>
+</article>""" for g in games)
+    body = f"""{head("Наші ігри для дітей — Нейрончик і Фоксі",
+        "Дві навчальні гри для дітей 3–8 років від авторки каталогу: Нейрончик — щоденні "
+        "нейроігри, і Фоксі — навчальна гра з лисеням-провідником. Безкоштовно в App Store.",
+        "../", "ihry/")}
+{bar("../", "ihry")}
+<div class="wrap">
+<header class="page-head">
+  <p class="eyebrow"><a href="../">Усі мультики</a> · наші ігри</p>
+  <h1>Наші ігри для дітей</h1>
+  <p class="lede">Крім каталогу мультиків, я сама розробляю навчальні ігри для дітей.
+  Обидві — українською, без реклами й без збору даних.</p>
+</header>
+<div class="games-grid">{cards}
+</div>
+</div>
+{site_footer("../")}
+</body>
+</html>
+"""
+    write("ihry/index.html", body)
+    pages.append(("ihry/", "0.5"))
+
+
 def build_404():
     noindex = '<meta name="robots" content="noindex">'
     body = f"""{head("Сторінку не знайдено", "Такої сторінки немає.", "", "404.html", extra=noindex)}
@@ -738,6 +804,7 @@ def main():
     for i in ITEMS:
         build_item(i)
     build_about()
+    build_games()
     build_404()
     build_sitemap()
     print(f"  адреса: {SITE_URL}" + ("" if DOMAIN else "  (власний домен не задано)"))
