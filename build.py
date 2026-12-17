@@ -30,21 +30,23 @@ FONTS = ("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght
 
 def load_data_js():
     """data.js — єдине джерело даних. Дістаємо з нього два JSON-літерали."""
-    src = io.open(os.path.join(ROOT, "src", "data.js"), encoding="utf-8").read()
-    def grab(name):
-        start = src.index("const %s = " % name) + len("const %s = " % name)
-        end = src.index("\n;", start) if "\n;" in src[start:start + 10] else None
-        depth, i = 0, start
-        while i < len(src):
-            if src[i] in "[{":
-                depth += 1
-            elif src[i] in "]}":
-                depth -= 1
-                if depth == 0:
-                    return json.loads(src[start:i + 1])
-            i += 1
-        raise ValueError("не вдалося розібрати " + name)
-    return grab("CATALOG_META"), grab("MOVIES")
+    return load_js_const("data.js", "CATALOG_META"), load_js_const("data.js", "MOVIES")
+
+
+def load_js_const(filename, name):
+    """Читає JSON-літерал `const NAME = [...]` або `{...}` із файлу в src/."""
+    src = io.open(os.path.join(ROOT, "src", filename), encoding="utf-8").read()
+    start = src.index("const %s = " % name) + len("const %s = " % name)
+    depth, i = 0, start
+    while i < len(src):
+        if src[i] in "[{":
+            depth += 1
+        elif src[i] in "]}":
+            depth -= 1
+            if depth == 0:
+                return json.loads(src[start:i + 1])
+        i += 1
+    raise ValueError("не вдалося розібрати " + name)
 
 
 def first_still(slug):
@@ -77,13 +79,16 @@ def asset_version():
     """Короткий хеш усіх ресурсів. Підставляється до адрес як ?v=…,
     щоб після зміни стилів чи картинок браузер не показував стару версію."""
     h = hashlib.sha1()
-    for name in ("style.css", "app.js", "data.js"):
+    for name in ("style.css", "app.js", "data.js", "cards.js", "cards-data.js"):
         h.update(open(os.path.join(ROOT, "src", name), "rb").read())
-    art = os.path.join(ROOT, "src", "art")
-    if os.path.isdir(art):
-        for f in sorted(os.listdir(art)):
-            h.update(f.encode("utf-8"))
-            h.update(open(os.path.join(art, f), "rb").read())
+    for folder in ("art", "audio"):
+        base = os.path.join(ROOT, "src", folder)
+        for dirpath, dirnames, files in sorted(os.walk(base)):
+            dirnames.sort()
+            for f in sorted(files):
+                full = os.path.join(dirpath, f)
+                h.update(os.path.relpath(full, base).encode("utf-8"))
+                h.update(open(full, "rb").read())
     return h.hexdigest()[:8]
 
 
@@ -92,6 +97,7 @@ with open(os.path.join(ROOT, "src", "stills.json"), encoding="utf-8") as gallery
     STILLS = json.load(gallery_file)
 POSTERS = available_posters()
 META, MOVIES = load_data_js()
+CARD_SETS = load_js_const("cards-data.js", "CARD_SETS")
 THEMES = META["themes"]
 SERVICES = META["services"]
 
@@ -174,8 +180,9 @@ def head(title, desc, prefix, path, extra="", image=None, image_alt=None):
 
 
 def bar(prefix, current=""):
-    nav = [("Усі мультики", prefix + "index.html" if prefix else "index.html", "home"),
-           ("Наші ігри", prefix + "ihry/", "ihry"),
+    nav = [("Мультики", prefix + "index.html" if prefix else "index.html", "home"),
+           ("Ігри", prefix + "ihry/", "ihry"),
+           ("Картки", prefix + "kartky/", "kartky"),
            ("Як обираємо", prefix + "pro/", "pro")]
     parts = []
     for t, u, k in nav:
@@ -582,6 +589,7 @@ def build_item(it):
       <p>{e(sv["note"])}</p>
       <div class="film-watch-links">{watch_links}</div>
     </section>
+    {game_hint(it["age"], "../../")}
   </aside>
 </div>
 <div class="film-wide">
@@ -780,6 +788,81 @@ def build_games():
     pages.append(("ihry/", "0.5"))
 
 
+def game_hint(age, prefix):
+    """Тиха підказка під мультфільмом: малечі — Фоксі (3–5), старшим — Нейрончик (4–8)."""
+    name, skill = ("Фоксі", "літери й мовлення") if age <= 5 else ("Нейрончик", "увагу й памʼять")
+    return (f'<a class="game-hint" href="{prefix}ihry/">Подивилися мультик? '
+            f'Потренуйте {skill} у грі «{name}» <span aria-hidden="true">→</span></a>')
+
+
+def card_art(c, cls, prefix):
+    if c.get("image"):
+        return f'<img class="{cls}" src="{e(prefix + c["image"])}" alt="" loading="lazy">'
+    return f'<span class="{cls}" aria-hidden="true">{e(c["emoji"])}</span>'
+
+
+def build_cards():
+    covers = []
+    for s in CARD_SETS:
+        n = len(s["cards"])
+        preview = "".join(card_art(c, "set-preview-art", "../") for c in s["cards"][:4])
+        words = ", ".join(c["word"] for c in s["cards"])
+        covers.append(f"""
+<article class="set-card" id="{e(s["slug"])}">
+  <div class="set-preview">{preview}</div>
+  <div class="set-body">
+    <h2>{e(s["title"])}</h2>
+    <p class="set-meta"><span class="pill">{e(s["age"])}</span><span class="pill">{n} {plural(n, ("картка", "картки", "карток"))}</span></p>
+    <p>{e(s["intro"])}</p>
+    <p class="set-words">{e(words)}</p>
+    <div class="set-actions">
+      <button type="button" class="btn-primary" data-set-open="{e(s["slug"])}">Відкрити картки</button>
+      <button type="button" class="btn-ghost" data-set-print="{e(s["slug"])}">Версія для друку</button>
+    </div>
+  </div>
+</article>""")
+    body = f"""{head("Навчальні картки для дітей українською — тварини, фрукти, емоції",
+        "Безкоштовні навчальні картки українською для дітей 1–6 років: тварини, фрукти "
+        "й овочі, емоції. Гортайте на телефоні з озвученням або роздрукуйте.",
+        "../", "kartky/")}
+{bar("../", "kartky")}
+<div class="wrap">
+<header class="page-head">
+  <p class="eyebrow"><a href="../">Усі мультики</a> · навчальні картки</p>
+  <h1>Навчальні картки</h1>
+  <p class="lede">Великі картинки й слова українською. Гортайте на телефоні чи планшеті —
+  картку можна послухати, — або роздрукуйте набір і розріжте.</p>
+</header>
+<div class="sets-grid">{"".join(covers)}
+</div>
+<noscript><p class="lede">Щоб гортати картки й друкувати їх, увімкніть JavaScript.</p></noscript>
+</div>
+{site_footer("../")}
+<dialog class="cards-viewer" id="cards-viewer" aria-labelledby="cv-title">
+  <div class="cv-top">
+    <p class="cv-title" id="cv-title"></p>
+    <p class="cv-count" id="cv-count" aria-live="polite"></p>
+    <button type="button" class="cv-close" id="cv-close" aria-label="Закрити">&times;</button>
+  </div>
+  <div class="cv-stage" id="cv-stage">
+    <figure class="cv-card" id="cv-card"></figure>
+  </div>
+  <div class="cv-nav">
+    <button type="button" class="cv-btn" id="cv-prev">← Назад</button>
+    <button type="button" class="cv-btn cv-say" id="cv-say" hidden>🔊 Послухати</button>
+    <button type="button" class="cv-btn cv-next" id="cv-next">Далі →</button>
+  </div>
+</dialog>
+<div class="print-area" id="print-area"></div>
+<script src="../cards-data.js?v={ASSET_V}"></script>
+<script src="../cards.js?v={ASSET_V}"></script>
+</body>
+</html>
+"""
+    write("kartky/index.html", body)
+    pages.append(("kartky/", "0.6"))
+
+
 def build_404():
     noindex = '<meta name="robots" content="noindex">'
     body = f"""{head("Сторінку не знайдено", "Такої сторінки немає.", "", "404.html", extra=noindex)}
@@ -819,13 +902,14 @@ def main():
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     os.makedirs(OUT)
-    for f in ("style.css", "data.js", "app.js", "film.js",
+    for f in ("style.css", "data.js", "app.js", "film.js", "cards.js", "cards-data.js",
               "favicon.svg", "favicon.ico", "favicon-16.png", "favicon-32.png",
               "favicon-48.png", "favicon-192.png", "favicon-512.png", "apple-touch-icon.png"):
         shutil.copy(os.path.join(ROOT, "src", f), os.path.join(OUT, f))
-    art = os.path.join(ROOT, "src", "art")
-    if os.path.isdir(art):
-        shutil.copytree(art, os.path.join(OUT, "art"))
+    for folder in ("art", "audio"):
+        src_dir = os.path.join(ROOT, "src", folder)
+        if os.path.isdir(src_dir):
+            shutil.copytree(src_dir, os.path.join(OUT, folder))
     open(os.path.join(OUT, ".nojekyll"), "w").close()
     if DOMAIN:
         with open(os.path.join(OUT, "CNAME"), "w", encoding="utf-8") as f:
@@ -839,6 +923,7 @@ def main():
         build_item(i)
     build_about()
     build_games()
+    build_cards()
     build_404()
     build_sitemap()
     print(f"  адреса: {SITE_URL}" + ("" if DOMAIN else "  (власний домен не задано)"))

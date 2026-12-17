@@ -319,6 +319,9 @@
       `</div>` +
       `<p class="modal-note">Посилання ведуть на пошук за назвою — каталоги сервісів ` +
       `змінюються щомісяця.</p>` +
+      (m.ageMin <= 5
+        ? `<a class="game-hint" href="ihry/">Подивилися мультик? Потренуйте літери й мовлення у грі «Фоксі» <span aria-hidden="true">→</span></a>`
+        : `<a class="game-hint" href="ihry/">Подивилися мультик? Потренуйте увагу й памʼять у грі «Нейрончик» <span aria-hidden="true">→</span></a>`) +
       `</div>`;
     if (typeof modal.showModal === "function") modal.showModal();
     else modal.setAttribute("open", "");
