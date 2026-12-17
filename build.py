@@ -714,12 +714,12 @@ def build_games():
     ]
     cards = "".join(f"""
 <article class="game-card">
+  <img class="game-shot" src="../art/game-{g["slug"]}-shot.webp?v={ASSET_V}" alt="Скриншот гри «{e(g["name"])}»"
+       width="640" height="400" loading="lazy">
   <div class="game-head">
     <img class="game-icon" src="../art/game-{g["slug"]}-icon.webp?v={ASSET_V}" alt="" width="40" height="40">
     <div><h2>{e(g["name"])}</h2><p class="game-tagline">{e(g["tagline"])}</p></div>
   </div>
-  <img class="game-shot" src="../art/game-{g["slug"]}-shot.webp?v={ASSET_V}" alt="Скриншот гри «{e(g["name"])}»"
-       width="520" height="1130" loading="lazy">
   <p>{e(g["benefit"])}</p>
   <p>{e(g["desc"])}</p>
   <div class="game-meta">

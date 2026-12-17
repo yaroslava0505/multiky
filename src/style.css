@@ -355,7 +355,7 @@ footer.site p{margin:0;max-width:70ch}
 .games-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;padding:10px 0 20px}
 @media (max-width:720px){.games-grid{grid-template-columns:1fr}}
 .game-card{
-  display:flex;flex-direction:column;gap:14px;padding:22px;
+  display:flex;flex-direction:column;gap:14px;padding:0 22px 22px;overflow:hidden;
   border:1px solid var(--line);border-radius:14px;background:var(--surface);
   box-shadow:0 2px 5px #5c301117
 }
@@ -364,8 +364,9 @@ footer.site p{margin:0;max-width:70ch}
 .game-head h2{margin:0 0 2px;font:800 21px/1.2 var(--display)}
 .game-tagline{margin:0;color:var(--ink-soft);font-size:14.5px}
 .game-shot{
-  align-self:center;max-width:220px;width:100%;border-radius:12px;
-  border:1px solid var(--line);display:block
+  display:block;width:calc(100% + 44px);max-width:none;margin:0 -22px 4px;
+  height:auto;aspect-ratio:16/10;object-fit:cover;object-position:center top;
+  border-bottom:1px solid var(--line)
 }
 .game-card p{margin:0;font-size:15.5px}
 .game-meta{display:flex;flex-wrap:wrap;gap:6px}
