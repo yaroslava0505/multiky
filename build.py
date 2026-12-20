@@ -110,6 +110,7 @@ ITEMS = [{
     "d": m["duration"], "age": m["ageMin"], "th": m["themes"], "desc": m["description"],
     "more": m["value"], "ask": m["question"], "story": m.get("story", ""), "sv": m["service"], "poster": m["poster"], "yt": m.get("youtubeId"), "links": m.get("watchLinks", []), "format": m["format"],
     "ytlang": m.get("videoLang", "uk"), "agegrp": m["age"],
+    "seo_t": m.get("seoTitle"), "seo_d": m.get("seoDescription"),
 } for m in MOVIES]
 TH = {t["k"]: t for t in THEMES}
 pages = []  # (шлях, пріоритет) для sitemap
@@ -377,7 +378,10 @@ AGES = [
      "query": "для дітей 4 5 років", "gen": "дошкільнят",
      "intro": "Вік, коли дитина вже тримає увагу на цілій історії та впізнає себе в "
               "героях. Тут зʼявляються перші справжні конфлікти — ревнощі, страх темряви, "
-              "образа на друга — і разом із ними перші приклади, як із цим упоратися."},
+              "образа на друга — і разом із ними перші приклади, як із цим упоратися.",
+     "seo_title": "Мультики для дітей 4–5 років українською — що подивитися",
+     "seo_desc": "{n} {mult} для дітей 4–5 років українською: Моана, Тоторо, Крижане серце, "
+                 "Тачки та інші. Про що кожен, скільки триває і де легально дивитися."},
     {"slug": "6-7-rokiv", "lo": 6, "hi": 7, "h1": "для дітей 6–7 років",
      "query": "для дітей 6 7 років", "gen": "молодших школярів",
      "intro": "Найбільший розділ. Дитина йде в школу, і мультики стають "
@@ -401,6 +405,9 @@ def build_age(a):
     desc = (f'{n} {plural(n, MULTYK)} {a["query"]}, українською: про що кожен, '
             f'скільки триває, де легально дивитися в Україні та що спитати в дитини '
             f'після перегляду.')
+    title = a.get("seo_title", title)
+    if "seo_desc" in a:
+        desc = a["seo_desc"].format(n=n, mult=plural(n, MULTYK))
     rows = []
     for o in AGES:
         cur = ' aria-current="page"' if o["slug"] == a["slug"] else ""
@@ -470,6 +477,9 @@ def build_item(it):
     if len(intro + summary) > 158:
         summary = summary[:157 - len(intro)].rsplit(" ", 1)[0].rstrip(".,;:") + "…"
     desc = intro + summary
+    # для назв, які часто шукають, заголовок і опис у пошуку підібрані вручну (seoTitle у data.js)
+    title = it["seo_t"] or title
+    desc = it["seo_d"] or desc
     path = f'mult/{it["slug"]}/'
     canonical = f"{SITE_URL}/{path}"
     gallery = STILLS.get(it["slug"], {})
