@@ -504,5 +504,29 @@
       "https://i.ytimg.com/vi/krzbkYBBV-k/hq1.jpg",
       "https://i.ytimg.com/vi/krzbkYBBV-k/hq2.jpg"
     ]
+  },
+  "shrek-2": {
+    "source": "https://www.themoviedb.org/movie/809/images/backdrops",
+    "images": [
+      "https://image.tmdb.org/t/p/w780/b33E34IywGC4NWYY3G1ck7uehNF.jpg",
+      "https://image.tmdb.org/t/p/w780/8ohobj5lAIbl5XWw11FywS3IRrS.jpg",
+      "https://image.tmdb.org/t/p/w780/l45UqyARB3WxpYNuACjMjndpe85.jpg"
+    ]
+  },
+  "vayana-2": {
+    "source": "https://www.themoviedb.org/movie/1241982/images/backdrops",
+    "images": [
+      "https://image.tmdb.org/t/p/w780/vYqt6kb4lcF8wwqsMMaULkP9OEn.jpg",
+      "https://image.tmdb.org/t/p/w780/zo8CIjJ2nfNOevqNajwMRO6Hwka.jpg",
+      "https://image.tmdb.org/t/p/w780/tElnmtQ6yz1PjN1kePNl8yMSb59.jpg"
+    ]
+  },
+  "kotyhoroshko": {
+    "source": "https://www.youtube.com/watch?v=yRF6Edq80fo",
+    "images": [
+      "https://i.ytimg.com/vi/yRF6Edq80fo/hqdefault.jpg",
+      "https://i.ytimg.com/vi/yRF6Edq80fo/hq1.jpg",
+      "https://i.ytimg.com/vi/yRF6Edq80fo/hq2.jpg"
+    ]
   }
 }
