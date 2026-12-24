@@ -182,6 +182,7 @@ const CATALOG_META = {
 const MOVIES = [
   {
     "id": "bluey",
+    "trailerId": "2ZtG5Ba6iT0",
     "title": "Блуї",
     "originalTitle": "Bluey",
     "poster": "https://i.ytimg.com/vi/IRDFYqmpJkM/hqdefault.jpg",
@@ -224,6 +225,7 @@ const MOVIES = [
   },
   {
     "id": "ostriv-paffin",
+    "trailerId": "IVPFZvf9EYc",
     "title": "Острів Паффін",
     "originalTitle": "Puffin Rock",
     "poster": "art/ostriv-paffin.webp",
@@ -298,6 +300,7 @@ const MOVIES = [
   },
   {
     "id": "istoriya-ihrashok",
+    "trailerId": "CxwTLktovTU",
     "title": "Історія іграшок",
     "originalTitle": "Toy Story",
     "poster": "art/istoriya-ihrashok.webp",
@@ -335,6 +338,7 @@ const MOVIES = [
   },
   {
     "id": "smitnykova-vantazhivka",
+    "trailerId": "i2UT4DQUfMg",
     "title": "Смітникова вантажівка",
     "originalTitle": "Trash Truck",
     "poster": "art/smitnykova-vantazhivka.webp",
@@ -476,6 +480,7 @@ const MOVIES = [
   },
   {
     "id": "stilvoter",
+    "trailerId": "zz1GkcvkT1g",
     "title": "Стілвотер",
     "originalTitle": "Stillwater",
     "poster": "art/stilvoter.webp",
@@ -510,6 +515,7 @@ const MOVIES = [
   },
   {
     "id": "korporatsiya-monstriv",
+    "trailerId": "bovQ8WOg6xY",
     "title": "Корпорація монстрів",
     "originalTitle": "Monsters, Inc.",
     "poster": "art/korporatsiya-monstriv.webp",
@@ -605,6 +611,7 @@ const MOVIES = [
   },
   {
     "id": "u-poshukah-nemo",
+    "trailerId": "MSAtLCO-BOU",
     "title": "У пошуках Немо",
     "originalTitle": "Finding Nemo",
     "poster": "art/u-poshukah-nemo.webp",
@@ -643,6 +650,7 @@ const MOVIES = [
   },
   {
     "id": "wall-e",
+    "trailerId": "alIq_wG9FNk",
     "title": "ВОЛЛ·І",
     "originalTitle": "WALL·E",
     "poster": "art/wall-e.webp",
@@ -718,6 +726,7 @@ const MOVIES = [
   },
   {
     "id": "ernest-i-selestyna",
+    "trailerId": "UJ1rmOYLr2U",
     "title": "Ернест і Селестина",
     "originalTitle": "Ernest et Célestine",
     "poster": "art/ernest-i-selestyna.webp",
@@ -757,6 +766,7 @@ const MOVIES = [
   },
   {
     "id": "moana",
+    "trailerId": "QIottTcGgh0",
     "seoTitle": "Моана (2016) — де дивитися онлайн українською, 5+",
     "seoDescription": "Де дивитися «Моану» з українським дубляжем: sweet.tv і Megogo. Про що мультфільм Disney, 107 хв, з якого віку і що спитати в дитини після перегляду.",
     "title": "Моана",
@@ -814,6 +824,7 @@ const MOVIES = [
   },
   {
     "id": "vpered-i-vhoru",
+    "trailerId": "HWEW_qTLSEE",
     "title": "Вперед і вгору",
     "originalTitle": "Up",
     "poster": "art/vpered-i-vhoru.webp",
@@ -852,6 +863,7 @@ const MOVIES = [
   },
   {
     "id": "dumkamy-navyvorit",
+    "trailerId": "EfpiumRrow8",
     "title": "Думками навиворіт",
     "originalTitle": "Inside Out",
     "poster": "art/dumkamy-navyvorit.webp",
@@ -890,6 +902,7 @@ const MOVIES = [
   },
   {
     "id": "yak-pryruchyty-drakona",
+    "trailerId": "1huZhKwhIQc",
     "title": "Як приручити дракона",
     "originalTitle": "How to Train Your Dragon",
     "poster": "art/yak-pryruchyty-drakona.webp",
@@ -929,6 +942,7 @@ const MOVIES = [
   },
   {
     "id": "zootropolis",
+    "trailerId": "q2rlaaRvKEo",
     "title": "Зоотрополіс",
     "originalTitle": "Zootopia",
     "poster": "art/zootropolis.webp",
@@ -1006,6 +1020,7 @@ const MOVIES = [
   },
   {
     "id": "kung-fu-panda",
+    "trailerId": "5BNTVQznCAU",
     "title": "Кунг-фу Панда",
     "originalTitle": "Kung Fu Panda",
     "poster": "art/kung-fu-panda.webp",
@@ -1082,6 +1097,7 @@ const MOVIES = [
   },
   {
     "id": "koko",
+    "trailerId": "tTPE9cXze8Q",
     "title": "Коко",
     "originalTitle": "Coco",
     "poster": "art/koko.webp",
@@ -1119,6 +1135,7 @@ const MOVIES = [
   },
   {
     "id": "ralf-ruynivnyk",
+    "trailerId": "12XfvYyBoZw",
     "title": "Ральф-руйнівник",
     "originalTitle": "Wreck-It Ralph",
     "poster": "art/ralf-ruynivnyk.webp",
@@ -1156,6 +1173,7 @@ const MOVIES = [
   },
   {
     "id": "enkanto",
+    "trailerId": "CaimKeDcudo",
     "title": "Енканто",
     "originalTitle": "Encanto",
     "poster": "art/enkanto.webp",
@@ -1194,6 +1212,7 @@ const MOVIES = [
   },
   {
     "id": "luka",
+    "trailerId": "mYfJxlgR2jw",
     "title": "Лука",
     "originalTitle": "Luca",
     "poster": "art/luka.webp",
@@ -1232,6 +1251,7 @@ const MOVIES = [
   },
   {
     "id": "klaus",
+    "trailerId": "taE3PwurhYM",
     "title": "Клаус",
     "originalTitle": "Klaus",
     "poster": "art/klaus.webp",
@@ -1303,6 +1323,7 @@ const MOVIES = [
   },
   {
     "id": "hilda",
+    "trailerId": "TFw04r_MKNw",
     "title": "Хільда",
     "originalTitle": "Hilda",
     "poster": "art/hilda.webp",
@@ -1371,6 +1392,7 @@ const MOVIES = [
   },
   {
     "id": "misto-heroiv",
+    "trailerId": "D_zbUeK1zNE",
     "title": "Місто героїв",
     "originalTitle": "Big Hero 6",
     "poster": "art/misto-heroiv.webp",
@@ -1410,6 +1432,7 @@ const MOVIES = [
   },
   {
     "id": "zaliznyi-hihant",
+    "trailerId": "fq2FZdvQXXg",
     "title": "Залізний гігант",
     "originalTitle": "The Iron Giant",
     "poster": "art/zaliznyi-hihant.webp",
@@ -1448,6 +1471,7 @@ const MOVIES = [
   },
   {
     "id": "pisnya-morya",
+    "trailerId": "VrhoOzW8oF8",
     "title": "Пісня моря",
     "originalTitle": "Song of the Sea",
     "poster": "art/pisnya-morya.webp",
@@ -1486,6 +1510,7 @@ const MOVIES = [
   },
   {
     "id": "simya-mitchelliv",
+    "trailerId": "_ak5dFt8Ar0",
     "title": "Сімʼя Мітчеллів проти машин",
     "originalTitle": "The Mitchells vs. the Machines",
     "poster": "art/simya-mitchelliv.webp",
@@ -1520,6 +1545,7 @@ const MOVIES = [
   },
   {
     "id": "ya-chervoniyu",
+    "trailerId": "XdKzUbAiswE",
     "title": "Я червонію",
     "originalTitle": "Turning Red",
     "poster": "art/ya-chervoniyu.webp",
@@ -1557,6 +1583,7 @@ const MOVIES = [
   },
   {
     "id": "dusha",
+    "trailerId": "xOsLIiBStEs",
     "title": "Душа",
     "originalTitle": "Soul",
     "poster": "art/dusha.webp",
@@ -1662,6 +1689,7 @@ const MOVIES = [
   },
   {
     "id": "vovkohidtsi",
+    "trailerId": "1bPELjTXBf0",
     "title": "Вовкохідці",
     "originalTitle": "Wolfwalkers",
     "poster": "art/vovkohidtsi.webp",
@@ -1697,6 +1725,7 @@ const MOVIES = [
   },
   {
     "id": "mavka",
+    "trailerId": "VecgIOX8cyc",
     "seoTitle": "Мавка. Лісова пісня (2023) — де дивитися онлайн, 4+",
     "seoDescription": "Де легально подивитися «Мавку. Лісову пісню» онлайн: sweet.tv і Megogo. Про що мультфільм, 99 хв, з якого віку і що спитати в дитини після перегляду.",
     "title": "Мавка. Лісова пісня",
@@ -1753,6 +1782,7 @@ const MOVIES = [
   },
   {
     "id": "vykradena-pryntsesa",
+    "trailerId": "Sntg4XnAL98",
     "title": "Викрадена принцеса",
     "originalTitle": "Викрадена принцеса",
     "poster": "art/vykradena-pryntsesa.webp",
@@ -2046,6 +2076,7 @@ const MOVIES = [
   },
   {
     "id": "tachky",
+    "trailerId": "XszNWHhpaTc",
     "title": "Тачки",
     "originalTitle": "Cars",
     "poster": "art/tachky.webp",
@@ -2471,6 +2502,7 @@ const MOVIES = [
   },
   {
     "id": "hulliver-povertaietsia",
+    "trailerId": "x3LwHaO5cVc",
     "title": "Гуллівер повертається",
     "originalTitle": "Гуллівер повертається",
     "poster": "art/hulliver-povertaietsia.webp",
@@ -2664,6 +2696,7 @@ const MOVIES = [
 ,
   {
     "id": "kryzhane-sertse-2",
+    "trailerId": "YEUKHmXd7QQ",
     "title": "Крижане серце 2",
     "originalTitle": "Frozen II",
     "poster": "art/kryzhane-sertse-2.webp",
@@ -2702,6 +2735,7 @@ const MOVIES = [
   },
   {
     "id": "dumkamy-navyvorit-2",
+    "trailerId": "LEjhY15eCx0",
     "title": "Думками навиворіт 2",
     "originalTitle": "Inside Out 2",
     "poster": "art/dumkamy-navyvorit-2.webp",
@@ -2740,6 +2774,7 @@ const MOVIES = [
   },
   {
     "id": "stykhiyi",
+    "trailerId": "hXzcyx9V0xw",
     "title": "Стихії",
     "originalTitle": "Elemental",
     "poster": "art/stykhiyi.webp",
@@ -2778,6 +2813,7 @@ const MOVIES = [
   },
   {
     "id": "dykyi-robot",
+    "trailerId": "EOC3d7zZUfo",
     "title": "Дикий робот",
     "originalTitle": "The Wild Robot",
     "poster": "art/dykyi-robot.webp",
@@ -2892,9 +2928,10 @@ const MOVIES = [
   },
   {
     "id": "rapuntsel",
+    "trailerId": "oSTTUZPcxJM",
     "title": "Рапунцель: Заплутана історія",
     "originalTitle": "Tangled",
-    "poster": "https://image.tmdb.org/t/p/w780/cWczNud8Y8i8ab0Z4bxos4myWYO.jpg",
+    "poster": "art/rapuntsel.webp",
     "year": 2010,
     "country": "США",
     "age": "3–6 років",
@@ -2932,7 +2969,7 @@ const MOVIES = [
     "id": "madahaskar",
     "title": "Мадагаскар",
     "originalTitle": "Madagascar",
-    "poster": "https://image.tmdb.org/t/p/w780/tPaurpIUskVji5vwV0dhy9pq4Vs.jpg",
+    "poster": "art/madahaskar.webp",
     "year": 2005,
     "country": "США",
     "age": "3–6 років",
@@ -3042,7 +3079,7 @@ const MOVIES = [
     "id": "shrek-2",
     "title": "Шрек 2",
     "originalTitle": "Shrek 2",
-    "poster": "https://image.tmdb.org/t/p/w780/b33E34IywGC4NWYY3G1ck7uehNF.jpg",
+    "poster": "art/shrek-2.webp",
     "year": 2004,
     "country": "США",
     "age": "6–9 років",
@@ -3077,9 +3114,10 @@ const MOVIES = [
   },
   {
     "id": "vayana-2",
+    "trailerId": "hDZ7y8RP5HE",
     "title": "Ваяна 2",
     "originalTitle": "Moana 2",
-    "poster": "https://image.tmdb.org/t/p/w780/vYqt6kb4lcF8wwqsMMaULkP9OEn.jpg",
+    "poster": "art/vayana-2.webp",
     "year": 2024,
     "country": "США",
     "age": "3–6 років",

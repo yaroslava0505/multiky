@@ -111,7 +111,7 @@ ITEMS = [{
     "more": m["value"], "ask": m["question"], "story": m.get("story", ""), "sv": m["service"], "poster": m["poster"], "yt": m.get("youtubeId"), "links": m.get("watchLinks", []), "format": m["format"],
     "ytlang": m.get("videoLang", "uk"), "agegrp": m["age"],
     "seo_t": m.get("seoTitle"), "seo_d": m.get("seoDescription"),
-    "guide": m.get("parentGuide"),
+    "guide": m.get("parentGuide"), "trailer": m.get("trailerId"),
 } for m in MOVIES]
 TH = {t["k"]: t for t in THEMES}
 pages = []  # (шлях, пріоритет) для sitemap
@@ -642,6 +642,11 @@ def build_item(it):
         cover = ('<figure class="film-cover film-shots">'
                  '<div class="shots">%s%s</div>'
                  '<figcaption>%s</figcaption></figure>' % ("".join(imgs), dots, caption))
+    trailer = (
+        '<div class="film-trailer"><h2>Офіційний трейлер</h2><div class="player-static">'
+        f'<iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/{e(it["trailer"])}?rel=0&amp;hl=uk" '
+        f'title="Офіційний трейлер: {e(it["t"])}" allow="encrypted-media; picture-in-picture; fullscreen" '
+        'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>') if it.get("trailer") else ""
     stills = ""
     watch_links = "".join(
         f'<a class="btn-watch" href="{e(link["url"])}">{e(link["name"])}</a>'
@@ -661,6 +666,7 @@ def build_item(it):
 <div class="film-layout">
   <div class="film-main">
     {cover}
+    {trailer}
   </div>
   <aside class="film-aside">
     <section class="film-question" style="--c:var(--t-{it["th"][0]})">
