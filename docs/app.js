@@ -446,5 +446,26 @@
   /* заглушка для картинки, якої ще немає */
   window.posterFail = (img) => { img.remove(); };
 
+  /* пошук у шапці: тут фільтрує на місці, з інших сторінок приходить як ?q= */
+  const barForm = document.querySelector(".bar-search");
+  const barInput = barForm && barForm.querySelector("input");
+  const searchFor = (text) => { state.q = text.trim(); $("q").value = text; render(); };
+  const showResults = () => $("program-title").scrollIntoView({ block: "start" });
+  if (barForm) {
+    barInput.addEventListener("input", () => searchFor(barInput.value));
+    $("q").addEventListener("input", () => { barInput.value = $("q").value; });
+    barForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      searchFor(barInput.value);
+      showResults();
+    });
+  }
+
   render();
+  const asked = new URLSearchParams(location.search).get("q");
+  if (asked) {
+    if (barInput) barInput.value = asked;
+    searchFor(asked);
+    showResults();
+  }
 })();

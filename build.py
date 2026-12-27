@@ -25,6 +25,8 @@ SITE_URL = f"https://{DOMAIN}" if DOMAIN else "https://yaroslava0505.github.io/m
 ANALYTICS = "multyky"
 # Навчальні картки ще в розробці: поки False, сторінки /kartky/ і пункту меню на сайті немає.
 CARDS_PUBLIC = False
+# «Розвивашки» чекають на перегляд: поки False, сторінок /rozvyvashky/ і пункту меню на сайті немає.
+ACTIVITIES_PUBLIC = False
 SITE_NAME = "Мультики українською"
 FONTS = ("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;"
          "12..96,700;12..96,800&family=Spectral:ital,wght@0,400;0,600;1,400&"
@@ -81,7 +83,7 @@ def asset_version():
     """Короткий хеш усіх ресурсів. Підставляється до адрес як ?v=…,
     щоб після зміни стилів чи картинок браузер не показував стару версію."""
     h = hashlib.sha1()
-    for name in ("style.css", "app.js", "data.js", "cards.js", "cards-data.js"):
+    for name in ("style.css", "app.js", "data.js", "cards.js", "cards-data.js", "play.js"):
         h.update(open(os.path.join(ROOT, "src", name), "rb").read())
     for folder in ("art", "audio"):
         base = os.path.join(ROOT, "src", folder)
@@ -186,6 +188,8 @@ def head(title, desc, prefix, path, extra="", image=None, image_alt=None):
 def bar(prefix, current=""):
     nav = [("Мультики", prefix + "index.html" if prefix else "index.html", "home"),
            ("Ігри", prefix + "ihry/", "ihry")]
+    if ACTIVITIES_PUBLIC:
+        nav.append(("Розвивашки", prefix + "rozvyvashky/", "rozvyvashky"))
     if CARDS_PUBLIC:
         nav.append(("Картки", prefix + "kartky/", "kartky"))
     nav.append(("Як обираємо", prefix + "pro/", "pro"))
@@ -207,6 +211,10 @@ def bar(prefix, current=""):
     brand = icon + name
     return (f'<div class="bar"><div class="wrap">'
             f'<a class="brand" href="{e(home)}">{brand}</a>'
+            f'<form class="bar-search" role="search" action="{e(home)}">'
+            f'<input type="search" name="q" placeholder="Пошук мультика" aria-label="Пошук мультика" autocomplete="off">'
+            f'<button type="submit" aria-label="Шукати"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" '
+            f'stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/></svg></button></form>'
             f'<nav>{links}</nav></div></div>')
 
 
@@ -879,6 +887,67 @@ def build_games():
     pages.append(("ihry/", "0.5"))
 
 
+def build_activities():
+    """Головна «Розвивашки» та по сторінці на кожен вік: ігри в браузері й заняття без екрана."""
+    with open(os.path.join(ROOT, "src", "activities.json"), encoding="utf-8") as f:
+        ages = json.load(f)
+
+    def page(path, prefix, title, desc, inner, script=""):
+        body = f"""{head(title, desc, prefix, path)}
+{bar(prefix, "rozvyvashky")}
+<div class="wrap">
+{inner}
+</div>
+{site_footer(prefix)}
+{script}
+</body>
+</html>
+"""
+        write(path + "index.html", body)
+        pages.append((path, "0.7"))
+
+    tiles = "".join(
+        f'<a class="play-age" href="{a["slug"]}/"><strong>{e(a["age"])}</strong>'
+        f'<span>{e(", ".join(g[1] for g in a["games"]))}</span><em>{e(a["skills"])}</em></a>'
+        for a in ages)
+    page("rozvyvashky/", "../", "Розвивашки для дітей 2–6 років — ігри українською",
+         "Безкоштовні розвивальні ігри українською для дітей 2–3, 3–4, 4–5 і 5–6 років: "
+         "кольори, лічба, логіка, літери та заняття вдома без екрана.",
+         f"""<header class="page-head"><h1>Розвивашки</h1>
+<p class="lede">Короткі ігри українською прямо в браузері та ідеї занять без екрана.
+Оберіть вік дитини.</p></header>
+<div class="play-ages">{tiles}</div>""")
+
+    for a in ages:
+        others = "".join(
+            f'<a href="../{o["slug"]}/"{" aria-current=page" if o is a else ""}>{e(o["age"])}</a>' for o in ages)
+        aloud = "1" if a["slug"] in ("2-3", "3-4") else "0"
+        games = "".join(
+            f'<section class="play" data-game="{g}" data-aloud="{aloud}"><h2>{e(name)}</h2>'
+            f'<p class="play-skill">{e(skill)}</p><div class="play-stage">'
+            '<p>Щоб грати, увімкніть JavaScript.</p></div></section>'
+            for g, name, skill in a["games"])
+        home = "".join(
+            f'<li><h3>{e(t)}</h3><p>{e(text)}</p><span class="pill">{e(skill)}</span></li>'
+            for t, text, skill in a["home"])
+        page(f'rozvyvashky/{a["slug"]}/', "../../",
+             f'Розвивашки для дітей {a["age"]} — ігри онлайн українською',
+             f'Ігри для дітей {a["age"]}: {", ".join(g[1].lower() for g in a["games"])}. '
+             "І чотири заняття вдома без екрана.",
+             f"""<header class="page-head">
+<p class="eyebrow"><a href="../">Розвивашки</a></p>
+<h1>Розвивашки для дітей {e(a["age"])}</h1>
+<p class="lede">{e(a["lead"])}</p>
+<nav class="play-switch" aria-label="Інший вік">{others}</nav>
+</header>
+<div class="play-grid">{games}</div>
+<section class="play-home"><h2>Заняття без екрана</h2><ul>{home}</ul></section>
+<p class="play-parent">Порада батькам: грайте поруч і не довше ніж {e(a["time"])} за раз.
+Помилка — це нормально, підкажіть і спробуйте разом.
+<a href="../../">Підібрати мультик за віком →</a></p>""",
+             f'<script src="../../play.js?v={ASSET_V}" defer></script>')
+
+
 def game_hint(age, prefix):
     """Тиха підказка під мультфільмом: малечі — Фоксі (3–5), старшим — Нейрончик (4–8)."""
     name, skill = ("Фоксі", "літери й мовлення") if age <= 5 else ("Нейрончик", "увагу й памʼять")
@@ -994,6 +1063,8 @@ def main():
         shutil.rmtree(OUT)
     os.makedirs(OUT)
     cards_files = ("cards.js", "cards-data.js") if CARDS_PUBLIC else ()
+    if ACTIVITIES_PUBLIC:
+        cards_files += ("play.js",)
     for f in ("style.css", "data.js", "app.js", "film.js", *cards_files,
               "favicon.svg", "favicon.ico", "favicon-16.png", "favicon-32.png",
               "favicon-48.png", "favicon-192.png", "favicon-512.png", "apple-touch-icon.png"):
@@ -1017,6 +1088,8 @@ def main():
     build_games()
     if CARDS_PUBLIC:
         build_cards()
+    if ACTIVITIES_PUBLIC:
+        build_activities()
     build_404()
     build_sitemap()
     print(f"  адреса: {SITE_URL}" + ("" if DOMAIN else "  (власний домен не задано)"))
