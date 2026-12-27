@@ -25,8 +25,8 @@ SITE_URL = f"https://{DOMAIN}" if DOMAIN else "https://yaroslava0505.github.io/m
 ANALYTICS = "multyky"
 # Навчальні картки ще в розробці: поки False, сторінки /kartky/ і пункту меню на сайті немає.
 CARDS_PUBLIC = False
-# «Розвивашки» чекають на перегляд: поки False, сторінок /rozvyvashky/ і пункту меню на сайті немає.
-ACTIVITIES_PUBLIC = False
+# «Розвивашки»: False прибирає сторінки /rozvyvashky/ і пункт меню із сайту.
+ACTIVITIES_PUBLIC = True
 SITE_NAME = "Мультики українською"
 FONTS = ("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;"
          "12..96,700;12..96,800&family=Spectral:ital,wght@0,400;0,600;1,400&"
@@ -921,6 +921,7 @@ def build_activities():
     for a in ages:
         others = "".join(
             f'<a href="../{o["slug"]}/"{" aria-current=page" if o is a else ""}>{e(o["age"])}</a>' for o in ages)
+        kids = a["age"].replace("роки", "років")
         aloud = "1" if a["slug"] in ("2-3", "3-4") else "0"
         games = "".join(
             f'<section class="play" data-game="{g}" data-aloud="{aloud}"><h2>{e(name)}</h2>'
@@ -931,12 +932,12 @@ def build_activities():
             f'<li><h3>{e(t)}</h3><p>{e(text)}</p><span class="pill">{e(skill)}</span></li>'
             for t, text, skill in a["home"])
         page(f'rozvyvashky/{a["slug"]}/', "../../",
-             f'Розвивашки для дітей {a["age"]} — ігри онлайн українською',
-             f'Ігри для дітей {a["age"]}: {", ".join(g[1].lower() for g in a["games"])}. '
+             f'Розвивашки для дітей {kids} — ігри онлайн українською',
+             f'Ігри для дітей {kids}: {", ".join(g[1].lower() for g in a["games"])}. '
              "І чотири заняття вдома без екрана.",
              f"""<header class="page-head">
 <p class="eyebrow"><a href="../">Розвивашки</a></p>
-<h1>Розвивашки для дітей {e(a["age"])}</h1>
+<h1>Розвивашки для дітей {e(kids)}</h1>
 <p class="lede">{e(a["lead"])}</p>
 <nav class="play-switch" aria-label="Інший вік">{others}</nav>
 </header>

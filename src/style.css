@@ -911,7 +911,13 @@ img.cv-art{width:min(320px,70vw);height:auto;border-radius:18px}
 }
 
 /* ---------- розвивашки ---------- */
-.play-ages{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.play-ages{margin-top:20px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:1000px){.play-ages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:530px){
+  .play-ages{grid-template-columns:1fr}
+  .cinema-home .bar nav{gap:2px;flex-wrap:nowrap}
+  .cinema-home .bar nav a{font-size:13px;padding:10px 9px;white-space:nowrap}
+}
 .play-age{display:flex;flex-direction:column;gap:8px;padding:22px;border:2px solid var(--line);border-radius:22px;background:var(--surface);text-decoration:none}
 .play-age strong{font:800 30px/1.1 var(--display);color:var(--accent-text)}
 .play-age em{font-size:14px;color:var(--ink-faint)}
