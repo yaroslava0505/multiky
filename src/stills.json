@@ -94,5 +94,11 @@
       "https://i.ytimg.com/vi/yRF6Edq80fo/hq1.jpg",
       "https://i.ytimg.com/vi/yRF6Edq80fo/hq2.jpg"
     ]
+  },
+  "khorobri-zaytsi": {
+    "source": "https://www.youtube.com/watch?v=FPW2YKMDbs0",
+    "images": [
+      "https://i.ytimg.com/vi/FPW2YKMDbs0/maxresdefault.jpg"
+    ]
   }
 }
